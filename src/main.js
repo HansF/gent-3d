@@ -1,3 +1,6 @@
+import { nearby } from "./nearby.js";
+import { buildLife, stops } from "./life.js";
+import { surfaces } from "./surfaces.js";
 import kuip from "./kuip.json";
 import * as T from "three";
 const $ = (id) => document.getElementById(id),
@@ -46,6 +49,97 @@ let x = -150,
   pitch,
   detail,
   overview = false;
+let saved = null,
+  stop = 0,
+  playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let life,
+  loading = false,
+  stamp = 0,
+  drawn = 0;
+const clock = { value: 0 },
+  dusk = { value: 0 },
+  closeup = { value: 0 };
+
+function visit(i) {
+  if (!saved) saved = { x, z, ppm, angle, tilted, show };
+  clearSelection();
+  input.value = "";
+  closeList();
+  stop = (i + stops.length) % stops.length;
+  const [title, a, b, rotation, width] = stops[stop];
+  $("stopName").textContent = title;
+  $("streetNav").hidden = false;
+  document.body.classList.add("walking");
+  $("street").textContent = "Terug";
+  $("street").setAttribute("aria-pressed", "true");
+  show = false;
+  tilted = true;
+  angle = rotation;
+  fly(a, b, Math.min(W / width, H / 32) * (mobile() ? 1.7 : 1.14));
+}
+function leave(back = true) {
+  if (!saved) return;
+  const prev = saved;
+  saved = null;
+  show = prev.show;
+  $("streetNav").hidden = true;
+  document.body.classList.remove("walking");
+  $("street").textContent = "Straatleven";
+  $("street").setAttribute("aria-pressed", "false");
+  dusk.value = 0;
+  $("dusk").setAttribute("aria-pressed", "false");
+  if (back) {
+    tilted = prev.tilted;
+    angle = prev.angle;
+    fly(prev.x, prev.z, prev.ppm);
+  }
+  dirty = true;
+}
+function updateLife() {
+  const near =
+    stops.some(([, a, b]) => Math.hypot(x - a, z - b) < 155) &&
+    ppm > 2 &&
+    !flight;
+  if (near && !loading && !life) {
+    loading = true;
+    buildLife(scene, clock, dusk)
+      .then((obj) => {
+        life = obj;
+        dirty = true;
+      })
+      .catch((e) => {
+        console.warn(e);
+        notify("Straatleven niet geladen. Probeer opnieuw.");
+        $("street").addEventListener("click", () => (loading = false), {
+          once: true,
+        });
+      });
+  }
+  closeup.value = clamp((ppm - 2) / 4, 0, 1);
+  if (life) {
+    life.root.visible = near;
+    if (near) life.update(clock.value);
+  }
+}
+function tick() {
+  const now = performance.now();
+  if (
+    saved &&
+    life?.root.visible &&
+    playing &&
+    !document.hidden &&
+    !$("info").open
+  ) {
+    clock.value += Math.min(0.1, (now - stamp) / 1000);
+    if (!dirty && !flight && now - drawn > 1000 / (lite ? 20 : 30)) {
+      life.update(clock.value);
+      renderer.render(scene, camera);
+      drawn = now;
+    }
+  }
+  stamp = now;
+}
+
 const bg = new T.MeshBasicMaterial({ color: 0xffffff }),
   base = new T.Mesh(new T.PlaneGeometry(8000, 9000), bg);
 base.rotation.x = -Math.PI / 2;
@@ -75,22 +169,23 @@ const shade = loader.load(lite ? "small.webp" : "shade.webp", () => {
   dirty = true;
 });
 const mat = new T.ShaderMaterial({
-  uniforms: { shade: { value: shade } },
+  uniforms: { time: clock, dusk, closeup, shade: { value: shade } },
   side: T.DoubleSide,
   vertexShader: `
-attribute float tint;
+attribute float tint;attribute float wall;varying float facade;
 varying vec3 col;varying vec3 world;
 void main(){
- world=(modelMatrix*vec4(position,1.)).xyz;
+ facade=wall;world=(modelMatrix*vec4(position,1.)).xyz;
  float f=tint<0.?tint+65536.:tint;
  col=vec3(floor(f/2048.)/31.,mod(floor(f/32.),64.)/63.,mod(f,32.)/31.);
  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
 }`,
   fragmentShader: `varying vec3 col;varying vec3 world;uniform sampler2D shade;
+${surfaces}
 void main(){
  vec2 uv=vec2((world.x+3960.)/8000.,(3200.-world.z)/9000.);
  float h=texture2D(shade,uv).r*85.-10.;
- gl_FragColor=vec4(col*(1.-.26*smoothstep(.8,4.,h-world.y)),1.);
+ gl_FragColor=vec4(finish(col,1.-.26*smoothstep(.8,4.,h-world.y)),1.);
 }`,
 });
 const tiles = new Map(),
@@ -112,16 +207,24 @@ async function load(id) {
       ).arrayBuffer();
     const a = new Int16Array(raw),
       v = new Int16Array(a.length * 1.2);
-    for (let i = 0, j = 0; i < a.length; i += 10)
+    const wall = new Uint8Array(a.length * 0.3);
+    for (let i = 0, j = 0; i < a.length; i += 10) {
+      if (
+        Math.min(a[i + 1], a[i + 4], a[i + 7]) === -10 &&
+        Math.max(a[i + 1], a[i + 4], a[i + 7]) > 110
+      )
+        wall.fill(1, j / 4, j / 4 + 3);
       for (let k = 0; k < 9; k += 3) {
         v[j++] = a[i + k];
         v[j++] = a[i + k + 1];
         v[j++] = a[i + k + 2];
         v[j++] = a[i + 9];
       }
+    }
     const g = new T.BufferGeometry(),
       b = new T.InterleavedBuffer(v, 4);
     g.setAttribute("position", new T.InterleavedBufferAttribute(b, 3, 0));
+    g.setAttribute("wall", new T.BufferAttribute(wall, 1));
     g.setAttribute("tint", new T.InterleavedBufferAttribute(b, 1, 3));
     const mesh = new T.Mesh(g, mat);
     mesh.scale.setScalar(0.02);
@@ -335,6 +438,8 @@ function search() {
       .slice(0, 10)
       .map((m) => m[1]);
   }
+  if (q && "straatleven".startsWith(q))
+    results.unshift(...stops.map(([name]) => [name, 0, 0, 0, "Straatleven"]));
   results.forEach((p, i) => {
     const b = document.createElement("button"),
       t = document.createElement("small");
@@ -390,6 +495,11 @@ function fly(a, b, zoom) {
   dirty = true;
 }
 function jump(p) {
+  if (p[4] === "Straatleven") {
+    visit(stops.findIndex(([name]) => name === p[0]));
+    return;
+  }
+  leave(false);
   closeList();
   input.value = "";
   clearSelection();
@@ -405,6 +515,9 @@ function jump(p) {
     $("next").textContent = "Volgende · " + tour[(n + 1) % tour.length] + " →";
   }
   $("selected").hidden = false;
+  const sceneId = stops.findIndex(([name]) => name === p[0]);
+  $("localScene").hidden = sceneId < 0;
+  if (sceneId >= 0) $("localScene").onclick = () => visit(sceneId);
   fly(
     p[1] + (n >= 0 && mobile() ? 16 : 0),
     p[2] - (p[7] || 0) * 0.35,
@@ -491,13 +604,14 @@ function zoom(f, u = W / 2, v = H / 2) {
   flight = null;
   let [a, b] = local(u - W / 2, v - H / 2);
   const old = ppm;
-  ppm = clamp(ppm * f, fit(), 16);
+  ppm = clamp(ppm * f, fit(), 48);
   x += a * (1 - old / ppm);
   z += b * (1 - old / ppm);
   dirty = true;
 }
 function frame() {
   requestAnimationFrame(frame);
+  tick();
   if (flight) {
     const f = flight,
       t = clamp((performance.now() - f.start) / f.duration, 0, 1),
@@ -510,12 +624,15 @@ function frame() {
   }
   if (!dirty) return;
   dirty = false;
-  ppm = clamp(ppm, fit(), 16);
+  updateLife();
+  ppm = clamp(ppm, fit(), 48);
   x = clamp(x, -3960, 4040);
   z = clamp(z, -5800, 3200);
   const span = Math.max(W, H) / ppm;
   detail = span <= 2450;
-  pitch = tilted ? clamp((2450 - span) / 900, 0, 1) * 0.68 : 0;
+  pitch = tilted
+    ? clamp((2450 - span) / 900, 0, 1) * (0.68 + 0.29 * closeup.value)
+    : 0;
   const c = Math.cos(angle),
     s = Math.sin(angle),
     cos = Math.cos(pitch);
@@ -550,6 +667,14 @@ function frame() {
   const visible = new Set(wanted);
   for (const [id, m] of tiles) {
     m.visible = visible.has(id);
+    if (m.visible)
+      nearby(
+        m,
+        x,
+        z,
+        Math.hypot(camera.right, camera.top / cos) + 110 * Math.tan(pitch),
+        !!life?.root.visible,
+      );
     if (
       !m.visible &&
       tiles.size > Math.max(mobile() ? 10 : 22, wanted.length + 5)
@@ -614,6 +739,7 @@ $("north").onclick = () => {
   dirty = true;
 };
 $("fit").onclick = () => {
+  leave(false);
   flight = null;
   clearSelection();
   x = 40;
@@ -658,6 +784,7 @@ $("mini").onclick = (e) => {
   fly(a, b, Math.max(ppm, Math.max(W, H) / 1450));
 };
 $("home").onclick = () => {
+  leave(false);
   clearSelection();
   angle = -0.28;
   tilted = true;
@@ -673,6 +800,7 @@ $("share").onclick = async () => {
     +tilted,
     +show,
   ].join(",");
+  if (saved) url.hash += ";street=" + stop + ";dusk=" + dusk.value;
   try {
     await navigator.clipboard.writeText(url.href);
     notify("Link naar deze weergave gekopieerd");
@@ -681,11 +809,26 @@ $("share").onclick = async () => {
   }
 };
 function restore() {
+  leave(false);
   flight = null;
   clearSelection();
-  const state = location.hash.slice(1).split(",").map(Number);
+  const placeIndex = stops.findIndex(
+    ([name]) => location.hash === "#" + name.toLowerCase(),
+  );
+  if (placeIndex >= 0) {
+    visit(placeIndex);
+    return;
+  }
+  const [pose, mode, lighting] = location.hash.slice(1).split(";");
+  const state = pose.split(",").map(Number);
   if (state.length !== 6 || !state.every(Number.isFinite) || state[2] <= 0)
     return;
+  if (/^street=[012]$/.test(mode)) {
+    visit(Number(mode.slice(-1)));
+    flight = null;
+    dusk.value = lighting === "dusk=1" ? 1 : 0;
+    $("dusk").setAttribute("aria-pressed", !!dusk.value);
+  }
   x = state[0];
   z = state[1];
   ppm = Math.max(W, H) / state[2];
@@ -694,6 +837,25 @@ function restore() {
   show = !!state[5];
   dirty = true;
 }
+$("street").onclick = () => (saved ? leave() : visit(0));
+$("prevStop").onclick = () => visit(stop - 1);
+$("nextStop").onclick = () => visit(stop + 1);
+$("stopName").onclick = () => visit(stop);
+function motionLabel() {
+  $("pause").textContent = playing ? "Ⅱ" : "▶";
+  $("pause").setAttribute("aria-label", playing ? "Pauzeren" : "Afspelen");
+}
+motionLabel();
+$("pause").onclick = () => {
+  playing = !playing;
+  motionLabel();
+};
+$("dusk").onclick = () => {
+  dusk.value = 1 - dusk.value;
+  $("dusk").setAttribute("aria-pressed", !!dusk.value);
+  dirty = true;
+};
+
 restore();
 window.onhashchange = restore;
 $("status").onclick = () => {
@@ -733,7 +895,7 @@ window.onkeydown = (e) => {
   else if (k === "+" || k === "=") zoom(1.45);
   else if (k === "-") zoom(1 / 1.45);
   else if (k === "/") input.focus();
-  else if (k === "escape") clearSelection();
+  else if (k === "escape") saved ? leave() : clearSelection();
   else return;
   flight = null;
   dirty = true;

@@ -33,3 +33,13 @@ Zoek naar Gravensteen en kies **Volgende** voor een rondgang langs zes monumente
 De plaatsbeschrijvingen komen uit KUIP. De zoekindex bevat ook 164 bruggen uit [Bruggen in Gent](https://data.stad.gent/explore/dataset/bruggen-gent/) van Stad Gent. In de aanvullingen tussen de oorspronkelijke modellen staan 18.280 gestileerde bomen op basis van [Locaties bomen Gent](https://data.stad.gent/explore/dataset/locaties-bomen-gent/) van Stad Gent, Groendienst. Beide stadsbronnen vallen onder de Modellicentie Gratis Hergebruik Vlaanderen v1.0. De groenvlakken komen uit KUIP op basis van © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright) (ODbL 1.0).
 
 KUIP gebruikt dezelfde Lambert 72-projectie met een andere oorsprong. De omzetting is x + 40, z − 1200 en y − 10 meter, met een kleine terreincorrectie voor de kathedraal.
+
+## Straatleven
+
+[De tram op de Korenmarkt](https://hansf.github.io/gent-3d/#korenmarkt) · [De Leie aan de Graslei](https://hansf.github.io/gent-3d/#graslei) · [Markt op de Vrijdagmarkt](https://hansf.github.io/gent-3d/#vrijdagmarkt)
+
+De knop Straatleven opent drie illustratieve scènes. Kies met de pijltjes een andere locatie. Klik op de plaatsnaam om opnieuw te centreren, de maan om het avondlicht in te schakelen en Terug om de vorige kaartweergave te herstellen. Beweging start gepauzeerd als het apparaat minder beweging vraagt.
+
+De drie scènes gebruiken 25 modellen uit Gent / Straatleven en twee voertuigmodellen uit KUIP. De posities van mensen en objecten zijn gekozen voor de voorstelling. De tram pendelt over een kort stuk spoor op basis van © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright), lokale uitsnede van december 2026. De bewegingen volgen geen dienstregeling. Gevels, bestrating, licht en water zijn grafische interpretaties.
+
+De viewer laadt de modellen op aanvraag uit street.bin (gzip). De startpositie en het aantal hoekpunten per object staan in src/props.json. Elk hoekpunt bevat drie little-endian int16-coördinaten in millimeters, drie sRGB-kleurbytes en een byte voor de beweging. src/life.js regelt de plaatsing en animatie. De extra modellen staan los van de 460 stadstegels.

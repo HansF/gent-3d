@@ -44,7 +44,8 @@
       <div>
         <small id="kind"></small><strong id="place"></strong>
         <p id="note"></p>
-        <button id="next" hidden></button>
+        <button id="next" hidden></button
+        ><button id="localScene" hidden>Bekijk het straatleven →</button>
       </div>
       <button id="dismiss" aria-label="Selectie wissen">×</button>
     </div>
@@ -93,8 +94,25 @@
       </button>
     </div>
   </nav>
+  <div class="panel" id="streetNav" hidden>
+    <button id="prevStop" aria-label="Vorige plek">‹</button
+    ><button id="stopName" title="Opnieuw centreren"></button
+    ><button id="nextStop" aria-label="Volgende plek">›</button>
+    <button id="pause" title="Beweging"></button>
+    <button
+      id="dusk"
+      title="Avondlicht"
+      aria-label="Avondlicht"
+      aria-pressed="false"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" />
+      </svg>
+    </button>
+  </div>
   <footer class="panel" role="group" aria-label="Kaartweergave">
-    <button id="flat">2D</button><button id="tilt">3D</button
+    <button id="street" aria-pressed="false">Straatleven</button
+    ><button id="flat">2D</button><button id="tilt">3D</button
     ><button id="names">
       <svg aria-hidden="true" viewBox="0 0 24 24">
         <path d="M4 8V5h16v3M12 5v14m-4 0h8" /></svg
@@ -126,6 +144,12 @@
   <dialog id="info" aria-labelledby="about">
     <button onclick="this.parentNode.close()" aria-label="Sluiten">×</button>
     <h2 id="about">Gent in 3D</h2>
+    <p>
+      Kies Straatleven om Korenmarkt, Graslei en Vrijdagmarkt te verkennen. De
+      mensen, voertuigen, markt en geveldetails zijn illustratief. De tram volgt
+      een deel van het spoor uit OpenStreetMap. Er zijn geen live
+      verkeersgegevens.
+    </p>
     <p>
       Zoek een straat of plek, of klik op de kleine overzichtskaart. Gebruik de
       pijltjes, + en − om te navigeren. Draai met Q en E. Druk op / om te

@@ -474,3 +474,107 @@ footer {
     max-width: 275px;
   }
 }
+#street {
+  background: #ffc16b;
+  color: #142d40;
+}
+#street:hover {
+  background: #ffcf8c;
+}
+#streetNav {
+  display: flex;
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  padding: 4px;
+  box-shadow: var(--lift);
+}
+#streetNav button {
+  min-width: 42px;
+  border-radius: 12px;
+}
+#prevStop,
+#nextStop {
+  font-size: 27px;
+}
+#stopName {
+  width: 125px;
+  font-size: 15px;
+}
+#dusk[aria-pressed="true"] {
+  background: var(--ink);
+  color: #ffc16b;
+}
+.walking #mini,
+.walking #names,
+.walking #flat,
+.walking #tilt {
+  display: none;
+}
+.walking #street {
+  width: 120px;
+}
+.walking footer {
+  left: 50%;
+  transform: translateX(-50%);
+}
+@media (max-width: 680px) {
+  footer button {
+    padding: 0 10px;
+  }
+  #scale {
+    bottom: 92px;
+    left: 15px;
+  }
+  #streetNav {
+    top: 76px;
+    bottom: auto;
+    max-width: calc(100vw - 20px);
+  }
+  .walking header:focus-within ~ #streetNav {
+    display: none;
+  }
+  #streetNav button {
+    min-width: 38px;
+  }
+  #stopName {
+    width: 112px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  footer button {
+    padding: 0 8px;
+  }
+  #names svg {
+    display: none;
+  }
+}
+#localScene {
+  color: #185668;
+}
+@media (min-width: 681px) and (max-width: 760px) {
+  #mini {
+    width: 93px;
+    height: 105px;
+  }
+  footer button {
+    padding: 0 12px;
+  }
+}
+@media (max-height: 540px) {
+  #streetNav {
+    top: auto;
+    bottom: 25px;
+    left: 15px;
+    transform: none;
+  }
+  .walking footer {
+    left: auto;
+    right: 74px;
+    bottom: 22px;
+    transform: none;
+  }
+}
