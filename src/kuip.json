@@ -1,0 +1,1530 @@
+{
+ "Belfort": [
+  -102,
+  -1117,
+  "Monument",
+  "Het 91 m hoge belfort uit de 14e eeuw, centraal in de historische drie-torenrij.",
+  "Belfry",
+  94
+ ],
+ "Sint-Baafskathedraal": [
+  56,
+  -1042,
+  "Monument",
+  "Gotische kathedraal (toren 89 m) en thuis van het Lam Gods van de gebroeders Van Eyck.",
+  "St Bavo's Cathedral",
+  91
+ ],
+ "Sint-Niklaaskerk": [
+  -243,
+  -1153,
+  "Monument",
+  "13e-eeuwse Scheldegotische kerk aan de Korenmarkt, de westelijke toren van de drie-torenrij.",
+  "St Nicholas' Church",
+  64
+ ],
+ "Gravensteen": [
+  -392,
+  -1507,
+  "Monument",
+  "Middeleeuwse waterburcht van de graven van Vlaanderen uit 1180 langs de Lieve.",
+  "Castle of the Counts",
+  30
+ ],
+ "Graslei": [
+  -407,
+  -1221,
+  "Herkenningspunt",
+  "Historische havenkades aan de Leie met gildehuizen, nu volledig autovrij.",
+  "",
+  0
+ ],
+ "Korenmarkt": [
+  -313,
+  -1231,
+  "Herkenningspunt",
+  "Centraal plein en tramknooppunt in het hart van het autovrije voetgangersgebied.",
+  "",
+  0
+ ],
+ "Stadshal": [
+  -116,
+  -1149,
+  "Herkenningspunt",
+  "Open stadspaviljoen aan het Emile Braunplein (Robbrecht en Daem & Marie-José Van Hee, 2012).",
+  "",
+  0
+ ],
+ "Vrijdagmarkt": [
+  -43,
+  -1489,
+  "Herkenningspunt",
+  "Eeuwenoud marktplein met het standbeeld van Jacob van Artevelde en een druk Gentse Feesten-plein.",
+  "",
+  0
+ ],
+ "Boekentoren": [
+  -77,
+  -106,
+  "Herkenningspunt",
+  "64 m hoge modernistische universiteitsbibliotheek ontworpen door Henry Van de Velde (1942) op de Blandijnberg.",
+  "",
+  0
+ ],
+ "De Krook": [
+  147,
+  -572,
+  "Herkenningspunt",
+  "Stadsbibliotheek en innovatiehub langs de Schelde (Coussée & Goris / RCR Arquitectes, 2017).",
+  "",
+  0
+ ],
+ "Gent-Sint-Pieters": [
+  -1120,
+  858,
+  "Herkenningspunt",
+  "Hoofdtreinstation van Gent en belangrijkste spoor-, tram- en busknooppunt in het zuidwesten.",
+  "",
+  0
+ ],
+ "Gent-Dampoort": [
+  996,
+  -1379,
+  "Herkenningspunt",
+  "Oostelijk treinstation en druk verkeersknooppunt op de kleine ring R40.",
+  "",
+  0
+ ],
+ "B401 Fly-over": [
+  710,
+  55,
+  "Herkenningspunt",
+  "Verhoogd snelwegviaduct dat de E17 rechtstreeks tot aan het Zuidpark in de binnenstad brengt.",
+  "",
+  0
+ ],
+ "Kouter": [
+  -179,
+  -725,
+  "Herkenningspunt",
+  "Klassiek stadsplein met zondagse bloemenmarkt en muziekkoepel.",
+  "",
+  0
+ ],
+ "Zuidpark": [
+  391,
+  -191,
+  "Herkenningspunt",
+  "Koning Albertpark aan de voet van de B401 en de zuidoostelijke stadsrand.",
+  "",
+  0
+ ],
+ "Citadelpark": [
+  -362,
+  739,
+  "Herkenningspunt",
+  "19e-eeuws landschapspark op de site van de oude citadel, met MSK en S.M.A.K.",
+  "",
+  0
+ ],
+ "Sint-Pietersplein": [
+  11,
+  186,
+  "Herkenningspunt",
+  "Groot hellend plein voor de Sint-Pietersabdij op de flank van de Blandijnberg.",
+  "",
+  0
+ ],
+ "Vooruit": [
+  87,
+  -448,
+  "Herkenningspunt",
+  "Monumentaal kunstencentrum (VIERNULVIER) aan de Sint-Pietersnieuwstraat.",
+  "",
+  0
+ ],
+ "Wintercircus": [
+  106,
+  -528,
+  "Herkenningspunt",
+  "Voormalig circusgebouw en garage, omgevormd tot technologie- en cultuurhub.",
+  "",
+  0
+ ],
+ "Portus Ganda": [
+  612,
+  -1144,
+  "Herkenningspunt",
+  "Jachthaven aan de samenvloeiing van Leie en Nederschelde, vlak bij de Sint-Baafsabdij.",
+  "",
+  0
+ ],
+ "Dok Noord & Oude Dokken": [
+  517,
+  -2341,
+  "Herkenningspunt",
+  "Voormalige havenzone ten noorden van de R40, getransformeerd tot woon- en werkbuurt.",
+  "",
+  0
+ ],
+ "Watersportbaan": [
+  -2024,
+  -461,
+  "Herkenningspunt",
+  "2,3 km lange roeibaan uit 1954 langs de westrand van de stad.",
+  "",
+  0
+ ],
+ "Blaarmeersen": [
+  -2806,
+  -90,
+  "Herkenningspunt",
+  "Groen sport- en recreatiedomein met zwemvijver ten westen van de Watersportbaan.",
+  "",
+  0
+ ],
+ "UZ Gent": [
+  -344,
+  2335,
+  "Herkenningspunt",
+  "Universitair Ziekenhuis Gent, grote werkgever en zorgcampus aan de zuidelijke ring.",
+  "",
+  0
+ ],
+ "Bijloke": [
+  -625,
+  -37,
+  "Herkenningspunt",
+  "Middeleeuwse abdijsite en culturele campus met STAM en Muziekcentrum De Bijloke.",
+  "",
+  0
+ ],
+ "Sint-Michielskerk": [
+  -460,
+  -1102,
+  "Monument",
+  "",
+  "St Michael's Church",
+  46
+ ],
+ "Sint-Jacobskerk": [
+  85,
+  -1437,
+  "Monument",
+  "",
+  "St James' Church",
+  60
+ ],
+ "Francois Laurentbrug (overwelving)": [
+  142,
+  -896,
+  "Brug",
+  "Opperschelde · Metselwerkgewelf · 1883",
+  "",
+  0
+ ],
+ "Hoofdbrug": [
+  -440,
+  -1457,
+  "Brug",
+  "Lieve · Stalen liggers met betonnen brugdekplaat · 1950",
+  "",
+  0
+ ],
+ "Keizerbrug": [
+  1001,
+  232,
+  "Brug",
+  "Bovenschelde · 1950",
+  "",
+  0
+ ],
+ "Keizerbrug 2": [
+  954,
+  201,
+  "Brug",
+  "2016",
+  "",
+  0
+ ],
+ "Ketelbrug": [
+  -365,
+  -616,
+  "Brug",
+  "Ketelvest · Stalen portiekliggers met betonnen brugdekplaat · 1911",
+  "",
+  0
+ ],
+ "Koning Albertbrug": [
+  -1086,
+  71,
+  "Brug",
+  "Leie · 1952",
+  "",
+  0
+ ],
+ "Nieuwevaartbrug": [
+  -1680,
+  -2337,
+  "Brug",
+  "Nieuwevaart · 1947",
+  "",
+  0
+ ],
+ "Rozemarijnbrug": [
+  -1114,
+  -783,
+  "Brug",
+  "Coupure · 1977",
+  "",
+  0
+ ],
+ "Trambrug Derbystraat": [
+  -2393,
+  2155,
+  "Brug",
+  "Betonnen brug · 2020",
+  "",
+  0
+ ],
+ "Vleeshuisbrug": [
+  -306,
+  -1410,
+  "Brug",
+  "Leie · 1949",
+  "",
+  0
+ ],
+ "Aardewegbrug aan de Bargiekaai": [
+  -1347,
+  -1614,
+  "Brug",
+  "Collector Coupure · Gewelf · 1981",
+  "",
+  0
+ ],
+ "Academiebrug": [
+  -536,
+  -1746,
+  "Brug",
+  "Lieve · Gewelfkoker uit gewapend beton · 1953",
+  "",
+  0
+ ],
+ "Albertina Sisulubrug": [
+  178,
+  -513,
+  "Brug",
+  "Opperschelde · Stalen portiekliggers · 2016",
+  "",
+  0
+ ],
+ "Andre Denysbrug": [
+  -1502,
+  2601,
+  "Brug",
+  "R4 + Ringvaart · Stalen koker met betonnen dek · 2018",
+  "",
+  0
+ ],
+ "Annie Van de Wielebrug": [
+  -2370,
+  -617,
+  "Brug",
+  "Watersportbaan · Stalen brug · 2023",
+  "",
+  0
+ ],
+ "Bargiebrug": [
+  -1317,
+  -1578,
+  "Brug",
+  "Coupure · Stalen portiekliggers · 1946",
+  "",
+  0
+ ],
+ "Bataviabrug": [
+  667,
+  -2347,
+  "Brug",
+  "Achterdok · 2012",
+  "",
+  0
+ ],
+ "Bavobrug": [
+  496,
+  -1228,
+  "Brug",
+  "Leie · 2007",
+  "",
+  0
+ ],
+ "Brug R4 - Vijfhoekstraat": [
+  -3299,
+  -4925,
+  "Brug",
+  "2024",
+  "",
+  0
+ ],
+ "Brug aan Dampoort onderdoorgang": [
+  1075,
+  -1120,
+  "Brug",
+  "Luc Lemiengrepad · Betonnen plaatbrug · 2019",
+  "",
+  0
+ ],
+ "Brug der Keizerlijke Geneugten": [
+  -650,
+  -1776,
+  "Brug",
+  "Lieve · Stalen liggers met houten dek · 1995",
+  "",
+  0
+ ],
+ "Brugje zijarm Watersportbaan": [
+  -1999,
+  -439,
+  "Brug",
+  "zijarm Watersportbaan · nagespannen betonnen integraalbrug · 2016",
+  "",
+  0
+ ],
+ "Buchtenbrug": [
+  -2760,
+  1046,
+  "Brug",
+  "Ringvaart en R4 · 1958",
+  "",
+  0
+ ],
+ "Charles Marcellisbrug": [
+  171,
+  -490,
+  "Brug",
+  "Opperschelde · Voorgespannen betonnen liggers · 1951",
+  "",
+  0
+ ],
+ "Contributiebrug": [
+  -1244,
+  -1405,
+  "Brug",
+  "Coupure · 1984",
+  "",
+  0
+ ],
+ "Drongenbrug": [
+  -3789,
+  -1102,
+  "Brug",
+  "Ringvaart en R4 · 1969",
+  "",
+  0
+ ],
+ "Ekkergembrug": [
+  -1965,
+  -1114,
+  "Brug",
+  "Leie · 1952",
+  "",
+  0
+ ],
+ "Emiel Clausbrug (Citadellepark)": [
+  -339,
+  827,
+  "Brug",
+  "Vijver Citadelpark · 1901",
+  "",
+  0
+ ],
+ "Europabrug": [
+  -1679,
+  -79,
+  "Brug",
+  "Leie · Betonnen portiekliggers · 1966",
+  "",
+  0
+ ],
+ "Ferdinand Lousbergsbrug": [
+  825,
+  -594,
+  "Brug",
+  "Visserij · 1954",
+  "",
+  0
+ ],
+ "Gaardeniersbrug voet-fietsbrug": [
+  -652,
+  -2580,
+  "Brug",
+  "Verbindingskanaal · Nagespannen hyperstatisch betonnen brugdek · 2010",
+  "",
+  0
+ ],
+ "Gebroeders Van Eyckbrug": [
+  570,
+  -1061,
+  "Brug",
+  "Benedenschelde · Isostatische stalen liggers met betonnen brugdekpl · 1956",
+  "",
+  0
+ ],
+ "Grasbrug": [
+  -391,
+  -1325,
+  "Brug",
+  "Leie · 1986",
+  "",
+  0
+ ],
+ "Groendreefbrug (voetbrug)": [
+  -1580,
+  -2070,
+  "Brug",
+  "Coupure · Gebogen betonnen portiekligger · 1970",
+  "",
+  0
+ ],
+ "Groene Valleibrug": [
+  -1799,
+  -1238,
+  "Brug",
+  "Leie · Betonnen boogbrug · 1906",
+  "",
+  0
+ ],
+ "Henri Crombezbrug": [
+  -2899,
+  2267,
+  "Brug",
+  "Adolphe Pégoudlaan · 2011",
+  "",
+  0
+ ],
+ "Henri Maerenbrug": [
+  -1538,
+  -1430,
+  "Brug",
+  "Leie · Houten balkbrug · 2007",
+  "",
+  0
+ ],
+ "Hospitaalbrug": [
+  -540,
+  -355,
+  "Brug",
+  "Coupure · Betonnen plaatbrug · 2005",
+  "",
+  0
+ ],
+ "Jan Breydelvoetbrug": [
+  -410,
+  -1396,
+  "Brug",
+  "Lieve · 2011",
+  "",
+  0
+ ],
+ "Jan Palfijnbrug": [
+  -622,
+  79,
+  "Brug",
+  "Leie · 1952",
+  "",
+  0
+ ],
+ "Jan Yoensvoetbrug": [
+  -703,
+  -3341,
+  "Brug",
+  "Kanaal de Lieve · Stalen kokerligger · 2011",
+  "",
+  0
+ ],
+ "Kaaksmetebrug": [
+  -3706,
+  -941,
+  "Brug",
+  "Leie · 1997",
+  "",
+  0
+ ],
+ "Keizerparkbrug": [
+  1063,
+  128,
+  "Brug",
+  "Schelde · 2004",
+  "",
+  0
+ ],
+ "Koning Willembrug": [
+  952,
+  118,
+  "Brug",
+  "Benedenschelde · 1884",
+  "",
+  0
+ ],
+ "Krommewalbrug": [
+  -51,
+  -1763,
+  "Brug",
+  "Leie · 1922",
+  "",
+  0
+ ],
+ "Lievebrug": [
+  -459,
+  -1627,
+  "Brug",
+  "Lieve · Betonnen boogbrug · 1953",
+  "",
+  0
+ ],
+ "Louisa d'Havébrug": [
+  451,
+  960,
+  "Brug",
+  "Schelde Vertakking De Pauw · Voorgespannen beton brug · 2020",
+  "",
+  0
+ ],
+ "Maaltebrug": [
+  -1620,
+  2173,
+  "Brug",
+  "Ringvaart en R4 · 1958",
+  "",
+  0
+ ],
+ "Maaltebruggepark": [
+  -1804,
+  2302,
+  "Brug",
+  "Maaltebeek · Betonnen balk-plaatbrug · 1957",
+  "",
+  0
+ ],
+ "Malemvoetbrug": [
+  -1965,
+  -889,
+  "Brug",
+  "Leie · Betonnen boogportiek · 1971",
+  "",
+  0
+ ],
+ "Matadibrug": [
+  758,
+  -2026,
+  "Brug",
+  "Achterdok · 2023",
+  "",
+  0
+ ],
+ "Meulestedebrug": [
+  97,
+  -4983,
+  "Brug",
+  "Voorhaven · 1952",
+  "",
+  0
+ ],
+ "Minnemeersbrug": [
+  248,
+  -1804,
+  "Brug",
+  "Leie · Gewelfbrug · 1955",
+  "",
+  0
+ ],
+ "Muidebrug": [
+  287,
+  -2966,
+  "Brug",
+  "Tolhuisdok · 1947",
+  "",
+  0
+ ],
+ "Muinkbrug": [
+  180,
+  249,
+  "Brug",
+  "Muinkschelde · Stalen rand- en dwarsliggers met betonnen brugdekp · 1938",
+  "",
+  0
+ ],
+ "Napoleon De Pauwbrug": [
+  653,
+  -1385,
+  "Brug",
+  "Sint-Jorissluis · 1975",
+  "",
+  0
+ ],
+ "Nieuwbrug": [
+  324,
+  -1133,
+  "Brug",
+  "Opperschelde · Betonnen plaatbrug · 2007",
+  "",
+  0
+ ],
+ "Nieuwebosbrug": [
+  762,
+  -564,
+  "Brug",
+  "Benedenschelde · betonnen balk-plaatbrugdek (rooster) · 1963",
+  "",
+  0
+ ],
+ "Oktrooibrug": [
+  853,
+  -1422,
+  "Brug",
+  "Sint-Jorissluis · 1985",
+  "",
+  0
+ ],
+ "Oud-Strijdersbrug": [
+  -2373,
+  -986,
+  "Brug",
+  "Leie · 2013",
+  "",
+  0
+ ],
+ "Predikherenbrug": [
+  -398,
+  -960,
+  "Brug",
+  "Leie · 1972",
+  "",
+  0
+ ],
+ "Ringvaartbrug": [
+  -2160,
+  1232,
+  "Brug",
+  "Ringvaart en R4 · 2001",
+  "",
+  0
+ ],
+ "Scheldekanaalbrug": [
+  1135,
+  120,
+  "Brug",
+  "Schelde · 2008",
+  "",
+  0
+ ],
+ "Sint-Agnetebrug": [
+  -456,
+  -362,
+  "Brug",
+  "Coupure · 1971",
+  "",
+  0
+ ],
+ "Sint-Antoniusbrug": [
+  -793,
+  -1822,
+  "Brug",
+  "Lieve · Betonnen boogplaat · 1954",
+  "",
+  0
+ ],
+ "Sint-Jorisbrug": [
+  457,
+  -1455,
+  "Brug",
+  "Leie · stalen portiekliggers met betonnen brugdekplaat · 1907",
+  "",
+  0
+ ],
+ "Sint-Lievensbrug": [
+  721,
+  619,
+  "Brug",
+  "Schelde · 1934",
+  "",
+  0
+ ],
+ "Sint-Martinusbrug": [
+  -2145,
+  -594,
+  "Brug",
+  "Leie · Betonnen plaatbrug · 1957",
+  "",
+  0
+ ],
+ "Sint-Michielsbrug": [
+  -409,
+  -1143,
+  "Brug",
+  "Leie · Gewelfbrug · 1913",
+  "",
+  0
+ ],
+ "Slachthuisbrug": [
+  608,
+  -1066,
+  "Brug",
+  "Visserij · 1955",
+  "",
+  0
+ ],
+ "Smaragdstraatbrug": [
+  -1061,
+  2712,
+  "Brug",
+  "Leebeek · 2023",
+  "",
+  0
+ ],
+ "Steve Bikobrug deel 1": [
+  128,
+  -684,
+  "Brug",
+  "Opperschelde · Stalen vierendeel · 2017",
+  "",
+  0
+ ],
+ "Steve Bikobrug deel 2": [
+  122,
+  -733,
+  "Brug",
+  "Opperschelde · Stalen vierendeel · 2018",
+  "",
+  0
+ ],
+ "Stropbrug": [
+  545,
+  1251,
+  "Brug",
+  "Schelde · Hyperstatische nagespannen betonnen I-liggers · 1970",
+  "",
+  0
+ ],
+ "Stropspoorbrug": [
+  558,
+  1276,
+  "Brug",
+  "Schelde, Toemaatragel en Meierij · 1942",
+  "",
+  0
+ ],
+ "Ter Platenbrug": [
+  219,
+  571,
+  "Brug",
+  "Schelde · 1976",
+  "",
+  0
+ ],
+ "The Loop_brug parking": [
+  -2438,
+  2169,
+  "Brug",
+  "Betonnen brug · 2020",
+  "",
+  0
+ ],
+ "Theresianenbrug": [
+  -1172,
+  -1057,
+  "Brug",
+  "Coupure · 1956",
+  "",
+  0
+ ],
+ "Tolhuisbrug": [
+  55,
+  -2730,
+  "Brug",
+  "Nieuwevaart · 1948",
+  "",
+  0
+ ],
+ "Tweegatenbrug": [
+  -1319,
+  -1518,
+  "Brug",
+  "Westelijke Leiearm · Stalen liggers met betonnen dekplaat · 1977",
+  "",
+  0
+ ],
+ "Verlorenkostbrug": [
+  -396,
+  -335,
+  "Brug",
+  "Leie · Betonnen portiekplaat · 1941",
+  "",
+  0
+ ],
+ "Walpoortbrug": [
+  18,
+  -649,
+  "Brug",
+  "Ketelvest · 1923",
+  "",
+  0
+ ],
+ "Westerringspoorbrug": [
+  -2310,
+  -2947,
+  "Brug",
+  "Brugse Vaart · 2004",
+  "",
+  0
+ ],
+ "Wijdenaardbrug": [
+  212,
+  -998,
+  "Brug",
+  "Opperschelde · Betonnen plaatbrug · 2007",
+  "",
+  0
+ ],
+ "Wondelgembrug": [
+  -1202,
+  -2449,
+  "Brug",
+  "Nieuwevaart · 1953",
+  "",
+  0
+ ],
+ "Zuiderlaanbrug": [
+  -2195,
+  -499,
+  "Brug",
+  "Leie · Betonnen balk-plaatbrug · 1975",
+  "",
+  0
+ ],
+ "Gaardenierstrambrug": [
+  -652,
+  -2580,
+  "Brug",
+  "Nieuwevaart",
+  "",
+  0
+ ],
+ "Recollettenbrug": [
+  -442,
+  -780,
+  "Brug",
+  "Leie",
+  "",
+  0
+ ],
+ "Bassijnspoorbrug": [
+  1482,
+  -272,
+  "Brug",
+  "Schelde",
+  "",
+  0
+ ],
+ "Brug E17 - Corneel Heymanslaan": [
+  477,
+  2436,
+  "Brug",
+  "E17",
+  "",
+  0
+ ],
+ "Brug E17 - Hundelgemsesteenweg": [
+  1326,
+  1561,
+  "Brug",
+  "Hundelgemsesteenweg, spoorweg en Adolf Papeleupark",
+  "",
+  0
+ ],
+ "Brug E17 - Jozef Vervaenestraat": [
+  1519,
+  1404,
+  "Brug",
+  "Jozef Vervaenestraat",
+  "",
+  0
+ ],
+ "Brug E40 - Kortrijksesteenweg": [
+  -2836,
+  2531,
+  "Brug",
+  "",
+  "",
+  0
+ ],
+ "Brug E40 - Vennestraat": [
+  -3902,
+  2040,
+  "Brug",
+  "Vennestraat",
+  "",
+  0
+ ],
+ "Brug GSP hellende tuin": [
+  -1160,
+  778,
+  "Brug",
+  "",
+  "",
+  0
+ ],
+ "Brug R4 - Eksaardserijweg": [
+  3169,
+  -4864,
+  "Brug",
+  "",
+  "",
+  0
+ ],
+ "Brug R4 - Gentstraat": [
+  2267,
+  -4787,
+  "Brug",
+  "R4",
+  "",
+  0
+ ],
+ "Brug R4 - Schansakker": [
+  3185,
+  -4863,
+  "Brug",
+  "R4",
+  "",
+  0
+ ],
+ "Brug R4 - Smalleheerweg": [
+  3959,
+  -4653,
+  "Brug",
+  "R4",
+  "",
+  0
+ ],
+ "Buchtenspoorbrug": [
+  -2752,
+  1049,
+  "Brug",
+  "R4 en Ringvaart",
+  "",
+  0
+ ],
+ "Café Theatre": [
+  -272,
+  -628,
+  "Brug",
+  "Ketelvaart",
+  "",
+  0
+ ],
+ "Dampoortbrug": [
+  880,
+  -1498,
+  "Brug",
+  "Achterdok",
+  "",
+  0
+ ],
+ "Ferdinand Lousbergsvoetbrug": [
+  818,
+  -608,
+  "Brug",
+  "Visserij",
+  "",
+  0
+ ],
+ "Fnacbrug": [
+  -425,
+  -840,
+  "Brug",
+  "Leie",
+  "",
+  0
+ ],
+ "Gentbruggebrug": [
+  2016,
+  -330,
+  "Brug",
+  "Schelde",
+  "",
+  0
+ ],
+ "Griendijkbrug": [
+  -2486,
+  -1359,
+  "Brug",
+  "Leie",
+  "",
+  0
+ ],
+ "Guldenmeersbrug": [
+  1357,
+  -217,
+  "Brug",
+  "Schelde",
+  "",
+  0
+ ],
+ "Handelsbeurs": [
+  -226,
+  -636,
+  "Brug",
+  "Ketelvaart",
+  "",
+  0
+ ],
+ "Heernisspoorbrug": [
+  1431,
+  -352,
+  "Brug",
+  "Schelde",
+  "",
+  0
+ ],
+ "Hundelgembrug": [
+  781,
+  638,
+  "Brug",
+  "Schelde",
+  "",
+  0
+ ],
+ "Jozef Guislainbrug": [
+  -1883,
+  -2513,
+  "Brug",
+  "Brugsevaart",
+  "",
+  0
+ ],
+ "Kareelbrug": [
+  -2975,
+  977,
+  "Brug",
+  "Leie",
+  "",
+  0
+ ],
+ "Keizerviaduct": [
+  988,
+  90,
+  "Brug",
+  "Brusselsesteenweg, Visserij en Benedenschelde",
+  "",
+  0
+ ],
+ "Krommehambrug": [
+  -3099,
+  814,
+  "Brug",
+  "Leie",
+  "",
+  0
+ ],
+ "Kruising E40 en spoorlijn": [
+  -3305,
+  2318,
+  "Brug",
+  "Spoorlijn en J B de Ghellincklaan",
+  "",
+  0
+ ],
+ "Louis Blériotbrug": [
+  -2495,
+  1593,
+  "Brug",
+  "Adophe Pégoudlaan",
+  "",
+  0
+ ],
+ "Mahatma Gandhibrug": [
+  -2774,
+  -1586,
+  "Brug",
+  "Leie",
+  "",
+  0
+ ],
+ "Mariakerkebrug": [
+  -3400,
+  -3847,
+  "Brug",
+  "Brugse Vaart",
+  "",
+  0
+ ],
+ "Meierijbrug": [
+  906,
+  1371,
+  "Brug",
+  "Schelde",
+  "",
+  0
+ ],
+ "Moscouviaduct": [
+  1811,
+  1782,
+  "Brug",
+  "Spoorlijnen",
+  "",
+  0
+ ],
+ "Moskoubrug": [
+  1215,
+  1654,
+  "Brug",
+  "Schelde",
+  "",
+  0
+ ],
+ "Rabotbrug": [
+  -914,
+  -1874,
+  "Brug",
+  "",
+  "",
+  0
+ ],
+ "Sint-Lievensviaduct": [
+  578,
+  260,
+  "Brug",
+  "verschillende",
+  "",
+  0
+ ],
+ "Sluis aan de Sluizenweg": [
+  1333,
+  -272,
+  "Brug",
+  "Schelde",
+  "",
+  0
+ ],
+ "Snepdijkbrug": [
+  -3004,
+  749,
+  "Brug",
+  "Leie",
+  "",
+  0
+ ],
+ "Snepspoorbrug": [
+  -2504,
+  448,
+  "Brug",
+  "Leie",
+  "",
+  0
+ ],
+ "Spoorbrug aan de Dampoort": [
+  997,
+  -1505,
+  "Brug",
+  "Land van Waaslaan",
+  "",
+  0
+ ],
+ "Spoorbrug over R4 Ringvaart": [
+  -3311,
+  154,
+  "Brug",
+  "Ringvaart",
+  "",
+  0
+ ],
+ "Spoorbrug over de Antwerpsesteenweg": [
+  3278,
+  -3069,
+  "Brug",
+  "Antwerpsesteenweg",
+  "",
+  0
+ ],
+ "Spoorbrug over de B401": [
+  751,
+  1793,
+  "Brug",
+  "B401",
+  "",
+  0
+ ],
+ "Spoorbrug over de Brusselsesteenweg": [
+  2127,
+  1132,
+  "Brug",
+  "Brusselsesteenweg",
+  "",
+  0
+ ],
+ "Spoorbrug over de E17": [
+  895,
+  1910,
+  "Brug",
+  "E17",
+  "",
+  0
+ ],
+ "Spoorbrug over de Edgar Tinelstraat": [
+  2944,
+  -3282,
+  "Brug",
+  "Edgar Tinelstraat",
+  "",
+  0
+ ],
+ "Spoorbrug over de Forelstraat": [
+  1238,
+  -619,
+  "Brug",
+  "Forelstraat",
+  "",
+  0
+ ],
+ "Spoorbrug over de Frederik Burvenichstraat": [
+  1941,
+  366,
+  "Brug",
+  "Frederik Burvenichstraat",
+  "",
+  0
+ ],
+ "Spoorbrug over de Hogeweg": [
+  1411,
+  -3505,
+  "Brug",
+  "Hogeweg",
+  "",
+  0
+ ],
+ "Spoorbrug over de Hundelgemsesteenweg": [
+  1179,
+  1406,
+  "Brug",
+  "Hundelgemsesteenweg",
+  "",
+  0
+ ],
+ "Spoorbrug over de Jan Delvinlaan": [
+  1394,
+  -396,
+  "Brug",
+  "Jan Delvinlaan",
+  "",
+  0
+ ],
+ "Spoorbrug over de Kerkstraat": [
+  1651,
+  -34,
+  "Brug",
+  "Kerkstraat",
+  "",
+  0
+ ],
+ "Spoorbrug over de Koningin Maria Hendrikaplein (Voskenslaan)": [
+  -1314,
+  842,
+  "Brug",
+  "Voskenslaan",
+  "",
+  0
+ ],
+ "Spoorbrug over de Kortrijksesteenweg": [
+  -766,
+  1069,
+  "Brug",
+  "Kortrijksesteenweg",
+  "",
+  0
+ ],
+ "Spoorbrug over de Kortrijksesteenweg - St-Denijs": [
+  -3466,
+  2703,
+  "Brug",
+  "Kortrijksesteenweg",
+  "",
+  0
+ ],
+ "Spoorbrug over de Krijgslaan": [
+  -425,
+  1182,
+  "Brug",
+  "Krijgslaan",
+  "",
+  0
+ ],
+ "Spoorbrug over de Maaltenaard": [
+  -2936,
+  1474,
+  "Brug",
+  "Maaltenaard",
+  "",
+  0
+ ],
+ "Spoorbrug over de Maurice Dupuislaan": [
+  -2651,
+  811,
+  "Brug",
+  "Maurice Dupuislaan",
+  "",
+  0
+ ],
+ "Spoorbrug over de Moutstraat": [
+  465,
+  1593,
+  "Brug",
+  "Moutstraat",
+  "",
+  0
+ ],
+ "Spoorbrug over de Ottergemsesteenweg 1": [
+  249,
+  1359,
+  "Brug",
+  "Ottergemsesteenweg",
+  "",
+  0
+ ],
+ "Spoorbrug over de Ottergemsesteenweg 2": [
+  229,
+  1461,
+  "Brug",
+  "Ottergemsesteenweg",
+  "",
+  0
+ ],
+ "Spoorbrug over de Schuurstraat": [
+  3528,
+  -2919,
+  "Brug",
+  "Schuurstraat",
+  "",
+  0
+ ],
+ "Spoorbrug over de Sint-Bernadettestraat": [
+  1835,
+  -3726,
+  "Brug",
+  "Sint-Bernadettestraat",
+  "",
+  0
+ ],
+ "Spoorbrug over de Snepkaai": [
+  -2443,
+  473,
+  "Brug",
+  "Snepkaai",
+  "",
+  0
+ ],
+ "Spoorbrug over de Uilkensstraat": [
+  -86,
+  1307,
+  "Brug",
+  "Uilkensstraat",
+  "",
+  0
+ ],
+ "Spoorbrug over de Waterstraat": [
+  2584,
+  -3513,
+  "Brug",
+  "Waterstraat",
+  "",
+  0
+ ],
+ "Spoorbrug over de Zwijnaardsesteenweg": [
+  -218,
+  1259,
+  "Brug",
+  "Zwijnaardsesteenweg",
+  "",
+  0
+ ],
+ "Spoorviaduct Gentbrugge": [
+  2209,
+  882,
+  "Brug",
+  "Land van Rodelaan, Pirennelaan en Korte Magerstraa",
+  "",
+  0
+ ],
+ "Tolhuiskaaibrug": [
+  82,
+  -2849,
+  "Brug",
+  "Tolhuisdok",
+  "",
+  0
+ ],
+ "Veeweg fietsbrug": [
+  1850,
+  -4142,
+  "Brug",
+  "",
+  "",
+  0
+ ],
+ "Verapazbrug": [
+  547,
+  -2694,
+  "Brug",
+  "Handelsdok",
+  "",
+  0
+ ],
+ "Viaduct E17": [
+  2009,
+  1034,
+  "Brug",
+  "Brusselsesteenweg, Pirennelaan, ...",
+  "",
+  0
+ ],
+ "Voetgangersbrug spoorweg Merelbeke": [
+  2049,
+  2118,
+  "Brug",
+  "",
+  "",
+  0
+ ],
+ "Warmoezeniersbrug": [
+  1298,
+  2314,
+  "Brug",
+  "Schelde",
+  "",
+  0
+ ],
+ "Wiedauwbrug": [
+  64,
+  -3284,
+  "Brug",
+  "Tolhuisdok",
+  "",
+  0
+ ],
+ "Wondelgemvoetbrug": [
+  -1226,
+  -2444,
+  "Brug",
+  "Nieuwevaart",
+  "",
+  0
+ ],
+ "Zuivelbrug": [
+  -143,
+  -1557,
+  "Brug",
+  "Leie",
+  "",
+  0
+ ]
+}

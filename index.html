@@ -41,7 +41,11 @@
     </div>
     <div class="panel" id="results" role="listbox" hidden></div>
     <div class="panel" id="selected" hidden>
-      <div><small id="kind"></small><strong id="place"></strong></div>
+      <div>
+        <small id="kind"></small><strong id="place"></strong>
+        <p id="note"></p>
+        <button id="next" hidden></button>
+      </div>
       <button id="dismiss" aria-label="Selectie wissen">×</button>
     </div>
     <div aria-live="polite">
@@ -137,15 +141,16 @@
     </p>
     <p>
       Bronnen · Basiskaart Vlaanderen (GRB) en Digitaal Hoogtemodel Vlaanderen
-      II van Digitaal Vlaanderen, Stad Gent en ©
+      II van Digitaal Vlaanderen, Stad Gent (bruggen en bomen), KUIP en ©
       <a href="https://www.openstreetmap.org/copyright"
         >OpenStreetMap-bijdragers</a
       >.
     </p>
     <p>
-      De maquette combineert 19 deelmodellen met aanvullende wegen, waterlopen
-      en gebouwen. Hoogtes zijn geschat. Grenzen, terrein en details kunnen
-      afwijken. Niet geschikt voor maatvoering of navigatie.
+      De maquette combineert 19 deelmodellen en zes monumenten uit KUIP
+      (GhentSkylines) met aanvullende wegen, waterlopen en gebouwen. Hoogtes
+      zijn geschat. Grenzen, terrein en details kunnen afwijken. Niet geschikt
+      voor maatvoering of navigatie.
     </p>
   </dialog>
   <script type="module" src="map.js"></script>

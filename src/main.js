@@ -1,3 +1,4 @@
+import kuip from "./kuip.json";
 import * as T from "three";
 const $ = (id) => document.getElementById(id),
   canvas = document.querySelector("canvas"),
@@ -33,8 +34,8 @@ const places = [
   ["Centrum", -207, -1250],
   ["Sint-Pietersplein", -16, 141, 490],
 ];
-let x = 65,
-  z = -660,
+let x = -150,
+  z = -1070,
   angle = -0.28,
   tilted = true,
   show = true,
@@ -200,6 +201,10 @@ const popular = [
   "Gravensteen",
   "De Krook",
   "Belfort",
+  "Sint-Baafskathedraal",
+  "Sint-Niklaaskerk",
+  "Sint-Michielskerk",
+  "Sint-Jacobskerk",
   "Graslei",
   "Citadelpark",
   "Gent-Sint-Pieters",
@@ -234,6 +239,37 @@ function pin(p) {
   return b;
 }
 places.forEach(pin);
+const tour = [
+  "Gravensteen",
+  "Sint-Michielskerk",
+  "Sint-Niklaaskerk",
+  "Belfort",
+  "Sint-Baafskathedraal",
+  "Sint-Jacobskerk",
+];
+for (const [name, [a, b, type, note, alias, top]] of Object.entries(kuip)) {
+  const p =
+    lookup.get(normalize(name)) ||
+    register([
+      name,
+      a,
+      b,
+      top ? 230 : type === "Brug" ? 280 : 460,
+      type,
+      alias,
+    ]);
+  p[6] = note;
+  p[7] = top;
+  if (top) {
+    pin(p);
+    highlights.add(name);
+  }
+}
+$("next").onclick = () =>
+  jump(
+    lookup.get(normalize(tour[(tour.indexOf(chosen[0]) + 1) % tour.length])),
+  );
+
 fetch("places.json")
   .then((r) => r.json())
   .then((data) => {
@@ -360,11 +396,18 @@ function jump(p) {
   chosen = p;
   pin(p);
   $("place").textContent = p[0];
-  $("kind").textContent = p[4];
+  const n = tour.indexOf(p[0]);
+  $("kind").textContent = n >= 0 ? "Monumenten · " + (n + 1) + " / 6" : p[4];
+  $("note").textContent = p[6] || "";
+  $("next").hidden = n < 0;
+  if (n >= 0) {
+    tilted = true;
+    $("next").textContent = "Volgende · " + tour[(n + 1) % tour.length] + " →";
+  }
   $("selected").hidden = false;
   fly(
-    p[1],
-    p[2],
+    p[1] + (n >= 0 && mobile() ? 16 : 0),
+    p[2] - (p[7] || 0) * 0.35,
     Math.max(Math.max(W, H) / 1520, Math.min(W, H) / (p[3] || 1050)),
   );
 }
@@ -384,11 +427,13 @@ function labels() {
       ? 100
       : wide && p[4] === "Buurt"
         ? 10
-        : highlights.has(p[0])
-          ? 5
-          : places.includes(p)
-            ? 3
-            : 1;
+        : p[7]
+          ? 7
+          : highlights.has(p[0])
+            ? 5
+            : places.includes(p)
+              ? 3
+              : 1;
   }
   for (const p of order) {
     const b = pins.get(p),
@@ -403,16 +448,21 @@ function labels() {
         (!places.includes(p) && !highlights.has(p[0]) && ppm < 1.6))
     )
       continue;
-    const v = new T.Vector3(p[1], sel ? 0 : detail ? 16 : -13, p[2]).project(
-        camera,
-      ),
+    const v = new T.Vector3(
+        p[1],
+        detail ? p[7] || (sel ? 0 : 16) : -13,
+        p[2],
+      ).project(camera),
       u = ((v.x + 1) * W) / 2,
       h = ((1 - v.y) * H) / 2;
+    if (sel && p[7]) continue;
+    if (chosen?.[7] && Math.abs(u - W / 2) < 155 && Math.abs(h - H / 2) < 152)
+      continue;
     const half = Math.min(145, p[0].length * (area ? 5.4 : 3.6) + 19);
     if (u < half || u > W - half || h < 46 || h > H - 25) continue;
     if (
       !sel &&
-      ((u < Math.min(W, 440) + half && h < top + (chosen ? 107 : 43)) ||
+      ((u < Math.min(W, 440) + half && h < top + (chosen ? 195 : 43)) ||
         (u > W - 120 - half && h < 108) ||
         (u > W - 85 - half && h > H - (mobile() ? 455 : 325)) ||
         (h > H - 110 && Math.abs(u - W / 2) < 185 + half) ||
@@ -611,7 +661,7 @@ $("home").onclick = () => {
   clearSelection();
   angle = -0.28;
   tilted = true;
-  fly(65, -660, Math.max(W, H) / 1390);
+  fly(-150, -1070, Math.max(W, H) / 1390);
 };
 $("share").onclick = async () => {
   const url = new URL(location.href);

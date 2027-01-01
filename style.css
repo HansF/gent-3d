@@ -444,3 +444,33 @@ footer {
 #results:not([hidden]) ~ div #status {
   display: none;
 }
+#note {
+  margin: 5px 0 0;
+  line-height: 1.45;
+  font-size: 13px;
+}
+#note:empty {
+  display: none;
+}
+#next {
+  color: #185668;
+  min-height: 40px;
+  text-align: left;
+  justify-content: flex-start;
+}
+#next:hover {
+  text-decoration: underline;
+  background: transparent;
+}
+#dismiss {
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+@media (max-height: 500px) {
+  #note {
+    display: none;
+  }
+  #selected {
+    max-width: 275px;
+  }
+}

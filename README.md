@@ -11,7 +11,7 @@ Sleep om te verschuiven en scrol om te zoomen. Draai met de rechtermuisknop of m
 ## Bronnen en beperkingen
 
 - Basiskaart Vlaanderen (GRB), Digitaal Vlaanderen. Voor de aanvullingen zijn gebouwen (GBG), water (WTZ) en wegen (WBN) gebruikt.
-- Digitaal Hoogtemodel Vlaanderen II, Digitaal Vlaanderen. De aanvullende 46.640 gebouwvlakken gebruiken de mediaan van geldige hoogteverschillen tussen DSM en DTM in een venster van 5 bij 5 m rond een binnenpunt. Bij 1.714 vlakken zonder bruikbare waarden is 3 of 9 m toegepast op basis van de oppervlakte.
+- Digitaal Hoogtemodel Vlaanderen II, Digitaal Vlaanderen. De aanvullende 46.631 gebouwvlakken gebruiken de mediaan van geldige hoogteverschillen tussen DSM en DTM in een venster van 5 bij 5 m rond een binnenpunt. Bij 1.713 vlakken zonder bruikbare waarden is 3 of 9 m toegepast op basis van de oppervlakte.
 - De detailmodellen bevatten ook gegevens van Stad Gent en © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright).
 
 Hoogtes, kleuren, verlichting en details zijn benaderingen. Aan grenzen kunnen hoogteverschillen en overlappingen voorkomen. De kaart is bedoeld voor visuele verkenning.
@@ -25,3 +25,11 @@ Serveer de map via HTTP met bijvoorbeeld `python3 -m http.server 8000`. De viewe
 De plaatsindex bevat 3.613 records uit het lokale project voxelgent (© [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright), [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)). Download de afgeleide gegevens via [places.json](places.json). Elke rij bevat de naam, x, z, het type en een eventuele alternatieve naam. De lokale oorsprong is E 104960, N 192800, met x naar het oosten en z naar het zuiden. De index gebruikt één representatief punt per straatnaam en ondersteunt geen huisnummers. De noordelijke en zuidelijke kaartrand vallen deels buiten de plaatsindex. Met de bronbestanden van voxelgent op hun oorspronkelijke locatie maakt `python3 src/places.py` de index opnieuw.
 
 Met / open je de zoekbalk. Gebruik de pijltjestoetsen en Enter om een resultaat te kiezen. De deelknop kopieert een link met het middelpunt, de schaal, de draaihoek, de 2D- of 3D-stand en de zichtbaarheid van labels.
+
+## GhentSkylines • KUIP
+
+Zoek naar Gravensteen en kies **Volgende** voor een rondgang langs zes monumenten. De vereenvoudigde modellen van Gravensteen, Sint-Michielskerk, Sint-Niklaaskerk, het Belfort, Sint-Baafskathedraal en Sint-Jacobskerk komen uit de Godot-geometrie van KUIP. De vensters zijn omgezet naar losse driehoeken. Waar de bestaande kaart al gedetailleerde modellen had, bleven die behouden.
+
+De plaatsbeschrijvingen komen uit KUIP. De zoekindex bevat ook 164 bruggen uit [Bruggen in Gent](https://data.stad.gent/explore/dataset/bruggen-gent/) van Stad Gent. In de aanvullingen tussen de oorspronkelijke modellen staan 18.280 gestileerde bomen op basis van [Locaties bomen Gent](https://data.stad.gent/explore/dataset/locaties-bomen-gent/) van Stad Gent, Groendienst. Beide stadsbronnen vallen onder de Modellicentie Gratis Hergebruik Vlaanderen v1.0. De groenvlakken komen uit KUIP op basis van © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright) (ODbL 1.0).
+
+KUIP gebruikt dezelfde Lambert 72-projectie met een andere oorsprong. De omzetting is x + 40, z − 1200 en y − 10 meter, met een kleine terreincorrectie voor de kathedraal.
