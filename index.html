@@ -1,32 +1,152 @@
 <!doctype html>
 <html lang="nl">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gent — 3D stadskaart</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#e6e3d8 url(preview.jpg) center/cover;color:#193936;font:14px system-ui;overflow:hidden}canvas,#labels{position:fixed;inset:0;touch-action:none}canvas{cursor:grab}canvas:active{cursor:grabbing}#labels{pointer-events:none}button,input{color:inherit;font:inherit;border:0;background:none}button{cursor:pointer;font-weight:650}button:hover{background:#e8ede7}button:focus-visible{outline:3px solid orange}header,nav,footer,#results,#info,#status{position:fixed;background:#fffef9;box-shadow:0 2px 6px #102f3526,0 6px 26px #102f3517;border-radius:15px}
-header{left:20px;top:20px;display:flex;align-items:center;width:min(380px,100% - 40px);padding:10px;height:60px}
-strong{font-size:23px;letter-spacing:-1px;margin:0 16px 0 9px}header svg{flex:none}input{width:100%;min-width:0;outline:none;padding:6px 10px}label{border-left:1px solid #ddd;display:flex;align-items:center;padding-left:13px}#results{top:86px;left:20px;width:min(380px,100% - 40px);max-height:55vh;overflow:auto}#results button{display:flex;width:100%;padding:13px 18px;text-align:left;justify-content:space-between}small{font-size:12px;color:#60746d;font-weight:450}
-nav{right:20px;bottom:62px;display:grid;overflow:hidden}nav button{width:47px;height:47px;display:grid;place-items:center;font-size:23px;border-bottom:1px solid #ecebe3}nav svg{width:22px;height:22px}
-footer{bottom:22px;left:20px;display:flex;padding:5px;gap:2px}footer button{height:36px;border-radius:11px;padding:0 13px}button.on{color:white;background:#163e38}#credit{position:fixed;right:0;bottom:0;background:#fffef9e6;font-size:11px;padding:5px 10px;border-radius:9px 0 0}#status{left:20px;top:89px;padding:7px 12px;font-size:12px}#info{margin:auto;border:none;max-width:min(420px,90%);padding:24px;color:inherit;line-height:1.55}#info::backdrop{background:#0d252965}#info button{float:right;font-size:20px}#scale{position:fixed;right:24px;bottom:33px;text-align:center;font-size:11px;font-weight:bold;border:2px solid;border-top:none;text-shadow:0 0 3px white,0 0 5px white;background:#fff9}
-.pin{position:absolute;transform:translate(-50%,-100%);background:#fffef9ed;border-radius:12px;box-shadow:0 2px 6px #152d3455;padding:5px 10px;font-size:12px;pointer-events:auto;white-space:nowrap}.pin:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#c9542c;margin-right:6px}.pin:hover{background:#153d37;color:white}
-@media(max-width:600px){header,#results{left:12px;width:calc(100% - 24px)}header{top:12px}nav{right:12px;bottom:98px}footer{left:12px;bottom:32px}#scale{right:14px;bottom:74px}footer button{padding:0 10px}}
-</style>
-<canvas aria-label="Interactieve kaart van Gent"></canvas><div id="labels"></div>
-<div id="status" role="status">Kaart laden…</div>
-<header><svg width="37" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#163e38"/><path fill="#faf6e9" d="M7 29V17l5-3 5 3v12zm12 0V10l4-6 4 6v19zm10 0V18l5-3v14z"/><path fill="#e99654" d="M7 31h27v2H7z"/></svg><strong>Gent</strong>
-<label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="search" type="search" placeholder="Zoek wijk of plek" autocomplete="off"></label></header>
-<div id="results" hidden></div>
-<nav>
-<button id="north" title="Noorden boven" aria-label="Noorden boven"><svg viewBox="0 0 24 24"><path fill="#df572f" d="M12 0l6 13-6-2-6 2z"/><path fill="#183c37" d="M12 24l6-11-6 2-6-2z"/></svg></button>
-<button id="fit" title="Heel Gent" aria-label="Heel Gent"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-<button id="plus" aria-label="Inzoomen">+</button><button id="minus" aria-label="Uitzoomen">−</button></nav>
-<footer><button id="flat">2D</button><button id="tilt">3D</button><button id="names">Namen</button></footer>
-<div id="scale"></div><button id="credit">© Digitaal Vlaanderen · Kaartinfo ⓘ</button>
-<dialog id="info"><button onclick="this.parentNode.close()" aria-label="Sluiten">×</button><h2>Gent in 3D</h2>
-<p>Sleep om te verschuiven. Scrol of knijp om te zoomen. Draai met de rechtermuisknop of met twee vingers. Dubbelklik om in te zoomen.</p>
-<p>Het overzicht toont 72 km². Zoom in voor de 3D-modellen. Klik op een naam om die plek van dichtbij te zien.</p>
-<p>Bronnen · Basiskaart Vlaanderen (GRB) en Digitaal Hoogtemodel Vlaanderen II van Digitaal Vlaanderen, Stad Gent en © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bijdragers</a>.</p>
-<p>De maquette combineert 19 deelmodellen met aanvullende wegen, waterlopen en gebouwen. Hoogtes zijn geschat. Grenzen, terrein en details kunnen afwijken. Niet geschikt voor maatvoering of navigatie.</p></dialog>
-<script type="module" src="map.js"></script>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#172d40" />
+  <title>Gent • Interactieve stadskaart</title>
+  <link rel="stylesheet" href="style.css" />
+  <canvas
+    tabindex="0"
+    aria-label="Kaart van Gent. Pijltjes verschuiven, plus en min zoomen, Q en E draaien."
+  ></canvas>
+  <div id="labels"></div>
+  <header>
+    <div class="bar panel">
+      <button id="home" title="Startweergave">
+        <svg aria-hidden="true" viewBox="0 0 42 39">
+          <path
+            fill="#ffc16b"
+            d="M2 32V18l5-4 5 4v14zm13 0V12l5-11 5 11v20zm13 0V20l5-5 5 5v12z"
+          />
+          <path stroke="white" stroke-width="2.4" d="M2 36h36" /></svg
+        >Gent
+      </button>
+      <label
+        ><svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="M15 15l7 7" /></svg
+        ><input
+          id="search"
+          type="search"
+          placeholder="Zoek een straat of plek"
+          aria-label="Zoek een straat of plek"
+          role="combobox"
+          aria-controls="results"
+          aria-expanded="false"
+          autocomplete="off"
+      /></label>
+    </div>
+    <div class="panel" id="results" role="listbox" hidden></div>
+    <div class="panel" id="selected" hidden>
+      <div><small id="kind"></small><strong id="place"></strong></div>
+      <button id="dismiss" aria-label="Selectie wissen">×</button>
+    </div>
+    <div aria-live="polite">
+      <button id="status" disabled>Kaart laden…</button>
+    </div>
+  </header>
+  <aside class="panel">
+    <button id="share" aria-label="Deel deze weergave" title="Link kopiëren">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path
+          d="M9 15l6-6M7 11l-2 2a4.25 4.25 0 0 0 6 6l3-3M17 13l2-2a4.25 4.25 0 0 0-6-6l-3 3"
+        />
+      </svg>
+    </button>
+    <button id="credit" title="Hulp en bronnen" aria-label="Hulp en bronnen">
+      ?
+    </button>
+  </aside>
+  <nav>
+    <div class="panel compass">
+      <button id="north" title="Noorden boven" aria-label="Noorden boven">
+        <svg aria-hidden="true" viewBox="0 0 32 40">
+          <text
+            x="16"
+            y="10"
+            text-anchor="middle"
+            fill="currentColor"
+            stroke="none"
+            font-size="11"
+            font-weight="800"
+          >
+            N
+          </text>
+          <path fill="#ea602e" stroke="none" d="M16 12l8 23-8-5-8 5z" />
+        </svg>
+      </button>
+    </div>
+    <div class="panel">
+      <button id="plus" aria-label="Inzoomen">+</button
+      ><button id="minus" aria-label="Uitzoomen">−</button>
+      <button id="fit" title="Heel Gent" aria-label="Heel Gent">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+  <footer class="panel" role="group" aria-label="Kaartweergave">
+    <button id="flat">2D</button><button id="tilt">3D</button
+    ><button id="names">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M4 8V5h16v3M12 5v14m-4 0h8" /></svg
+      >Namen
+    </button>
+  </footer>
+  <button
+    id="mini"
+    class="panel"
+    title="Ga naar een plek op de overzichtskaart"
+    aria-label="Overzichtskaart"
+  >
+    <svg aria-hidden="true" viewBox="0 0 8000 9000">
+      <polygon
+        id="bounds"
+        fill="#ffb05355"
+        stroke="#142d40"
+        stroke-width="90"
+      />
+      <circle id="dot" r="218" fill="#ec5729" stroke="#fff" stroke-width="65" />
+    </svg>
+  </button>
+  <div id="scale"></div>
+  <div id="source">
+    © Digitaal Vlaanderen ·
+    <a href="https://osm.org/copyright">© OpenStreetMap</a>
+  </div>
+  <div id="toast" hidden role="status"></div>
+  <dialog id="info" aria-labelledby="about">
+    <button onclick="this.parentNode.close()" aria-label="Sluiten">×</button>
+    <h2 id="about">Gent in 3D</h2>
+    <p>
+      Zoek een straat of plek, of klik op de kleine overzichtskaart. Gebruik de
+      pijltjes, + en − om te navigeren. Draai met Q en E. Druk op / om te
+      zoeken.
+    </p>
+    <p>
+      Sleep om te verschuiven. Scrol of knijp om te zoomen. Draai met de
+      rechtermuisknop of met twee vingers. Dubbelklik om in te zoomen.
+    </p>
+    <p>
+      Het overzicht toont 72 km². Zoom in voor de 3D-modellen. Klik op een naam
+      om die plek van dichtbij te zien.
+    </p>
+    <p>
+      Bronnen · Basiskaart Vlaanderen (GRB) en Digitaal Hoogtemodel Vlaanderen
+      II van Digitaal Vlaanderen, Stad Gent en ©
+      <a href="https://www.openstreetmap.org/copyright"
+        >OpenStreetMap-bijdragers</a
+      >.
+    </p>
+    <p>
+      De maquette combineert 19 deelmodellen met aanvullende wegen, waterlopen
+      en gebouwen. Hoogtes zijn geschat. Grenzen, terrein en details kunnen
+      afwijken. Niet geschikt voor maatvoering of navigatie.
+    </p>
+  </dialog>
+  <script type="module" src="map.js"></script>
 </html>

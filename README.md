@@ -19,3 +19,9 @@ Hoogtes, kleuren, verlichting en details zijn benaderingen. Aan grenzen kunnen h
 ## Viewer
 
 Serveer de map via HTTP met bijvoorbeeld `python3 -m http.server 8000`. De viewer gebruikt WebGL 2 en DecompressionStream. Om de JavaScript-bundel opnieuw te maken, installeer je three@0.188.0 en esbuild en voer je `npx esbuild src/main.js --bundle --minify --outfile=map.js` uit. De bronarchieven staan buiten deze repository.
+
+## Zoeken en delen
+
+De plaatsindex bevat 3.613 records uit het lokale project voxelgent (© [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright), [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)). Download de afgeleide gegevens via [places.json](places.json). Elke rij bevat de naam, x, z, het type en een eventuele alternatieve naam. De lokale oorsprong is E 104960, N 192800, met x naar het oosten en z naar het zuiden. De index gebruikt één representatief punt per straatnaam en ondersteunt geen huisnummers. De noordelijke en zuidelijke kaartrand vallen deels buiten de plaatsindex. Met de bronbestanden van voxelgent op hun oorspronkelijke locatie maakt `python3 src/places.py` de index opnieuw.
+
+Met / open je de zoekbalk. Gebruik de pijltjestoetsen en Enter om een resultaat te kiezen. De deelknop kopieert een link met het middelpunt, de schaal, de draaihoek, de 2D- of 3D-stand en de zichtbaarheid van labels.
