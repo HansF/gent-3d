@@ -1,0 +1,21 @@
+# Gent in 3D
+
+[Open de interactieve kaart](https://hansf.github.io/gent-3d/)
+
+De kaart combineert 19 deelmodellen en GRB-aanvullingen in één scène van 8 bij 9 km. Het gebied loopt in Lambert 72 van E 101000 tot 109000 en N 189600 tot 198600. De overzichtskaart schakelt bij het inzoomen over op lokale geometrie in 460 tegels van 400 m. De onderste rij is gedeeltelijk gevuld.
+
+## Gebruik
+
+Sleep om te verschuiven en scrol om te zoomen. Draai met de rechtermuisknop of met twee vingers. Zoek op een van de opgenomen plaatsnamen. De knop met de vier hoeken toont de volledige kaart.
+
+## Bronnen en beperkingen
+
+- Basiskaart Vlaanderen (GRB), Digitaal Vlaanderen. Voor de aanvullingen zijn gebouwen (GBG), water (WTZ) en wegen (WBN) gebruikt.
+- Digitaal Hoogtemodel Vlaanderen II, Digitaal Vlaanderen. De aanvullende 46.640 gebouwvlakken gebruiken de mediaan van geldige hoogteverschillen tussen DSM en DTM in een venster van 5 bij 5 m rond een binnenpunt. Bij 1.714 vlakken zonder bruikbare waarden is 3 of 9 m toegepast op basis van de oppervlakte.
+- De detailmodellen bevatten ook gegevens van Stad Gent en © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright).
+
+Hoogtes, kleuren, verlichting en details zijn benaderingen. Aan grenzen kunnen hoogteverschillen en overlappingen voorkomen. De kaart is bedoeld voor visuele verkenning.
+
+## Viewer
+
+Serveer de map via HTTP met bijvoorbeeld `python3 -m http.server 8000`. De viewer gebruikt WebGL 2 en DecompressionStream. Om de JavaScript-bundel opnieuw te maken, installeer je three@0.188.0 en esbuild en voer je `npx esbuild src/main.js --bundle --minify --outfile=map.js` uit. De bronarchieven staan buiten deze repository.
