@@ -1,13 +1,13 @@
 export const surfaces = `
 varying float facade;uniform float time;
-uniform float dusk;
+uniform sampler2D paving;uniform float dusk;
 uniform float closeup;
 float noiseAt(vec2 v){return fract(sin(dot(mod(v,121.),vec2(12.9898,78.233)))*4375.5453);}
 vec3 finish(vec3 paint,float shadow){
  vec3 n=normalize(cross(dFdx(world),dFdy(world)));
  vec3 c=paint;
  float glow=0.;
- if(closeup>.0 && world.x>-480. && world.x<80. && world.z>-1620. && world.z<-1090.){
+ if(closeup>.0 && world.x>-480. && world.x<80. && world.z>-1620. && world.z<-690.){
   if(abs(n.y)>.95 && world.y<.10 && world.y>-.01){
    if(c.b>c.r*1.35){
     float r=sin(world.z*4.5+time*2.+sin(world.x*3.1))+sin(world.z*7.-time*1.7+world.x);
@@ -19,7 +19,8 @@ vec3 finish(vec3 paint,float shadow){
     p.x+=.5*mod(floor(p.y),2.);
     vec2 edge=abs(fract(p)-.5);
     float gap=smoothstep(.445,.5,max(edge.x,edge.y));
-    c=mix(c,vec3(.77,.73,.68),.58)+.067*(noiseAt(floor(p))-.5)-.085*gap;
+    c=mix(c,vec3(.77,.73,.68),.58)+.067*(noiseAt(floor(p))-.5)-.06*gap;
+    c=mix(c,texture2D(paving,world.xz*.5).rgb,.36);
    }
   }else if(facade>.5 && world.y>.01){
    float u=abs(n.x)>abs(n.z)?world.z:world.x;

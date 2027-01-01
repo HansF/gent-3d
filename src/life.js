@@ -1,9 +1,11 @@
+import { createDistricts } from "./gent.js";
 import * as T from "three";
 import props from "./props.json";
 export const stops = [
   ["Korenmarkt", -315, -1210, -0.32, 54],
   ["Graslei", -403, -1216, -0.52, 48],
-  ["Vrijdagmarkt", -47, -1490, 0.56, 55],
+  ["Vrijdagmarkt", -47, -1493, 0.56, 58],
+  ["Kouter", -183, -729, -0.12, 53],
 ];
 const pi = Math.PI;
 const vertex = `
@@ -52,7 +54,7 @@ uniform bool shadow;
 uniform float dusk;
 void main(){gl_FragColor=vec4(shadow?vec3(.09,.11,.14):mix(tint*mix(vec3(1.),vec3(.72,.66,.72),dusk),vec3(1.,.82,.4),lamp*dusk),1.);}`;
 
-export async function buildLife(scene, clock, dusk) {
+export async function buildLife(scene, clock, dusk, changed) {
   const response = await fetch("street.bin");
   if (!response.ok) throw Error("street.bin");
   const bytes = await new Response(
@@ -94,11 +96,14 @@ export async function buildLife(scene, clock, dusk) {
   silhouette.depthFunc = T.LessDepth;
   silhouette.forceSinglePass = true;
   silhouette.fragmentShader = fragment.replace(",1.);}", ",.24);}");
+  let zone = 0;
   function add(name, x, z, yaw = 0, y = 0.09, scale = 1, animate) {
     if (name === "Lantaarn") pool(x, z);
     if (name === "Leiekade") pool(x, z - 2.57);
     if (name === "Marktdag" || name === "Marktkraam") pool(x, z);
     const o = new T.Object3D();
+    o.userData.stop = zone;
+    o.userData.travels = !!animate;
     o.position.set(x, y, z);
     o.rotation.y = yaw;
     o.scale.setScalar(scale);
@@ -178,7 +183,7 @@ export async function buildLife(scene, clock, dusk) {
         beam(l, r, 0.145, 0.02, 0.095, 0x524e4b);
         beam(l, r, 0.066, 0.013, 0.112, 0xa7a29a);
       }
-      beam(a, b, 0.035, 0.035, 4.87, 0x3f4547);
+      beam(a, b, 0.035, 0.035, 5.61, 0x3f4547);
     }
   function route(name, path, speed, start, height, yaw = 0) {
     const curve = new T.CatmullRomCurve3(
@@ -224,6 +229,7 @@ export async function buildLife(scene, clock, dusk) {
   add("Gezin", -326, -1217);
   add("Krijtbord", -331, -1211);
   add("Geveltuin", -334, -1222, pi / 2);
+  zone = 1;
   // East quay of the Leie.
   for (let i = 0; i < 5; i++) {
     add("Leiekade", -401.3, -1236 + 9 * i, -pi / 2);
@@ -248,6 +254,7 @@ export async function buildLife(scene, clock, dusk) {
     0.045,
     pi / 2,
   );
+  zone = 2;
   // Market stalls are illustrative, arranged in two clear rows.
   for (let j of [-1, 1])
     for (let i = 0; i < 5; i++) {
@@ -274,6 +281,17 @@ export async function buildLife(scene, clock, dusk) {
   add("Gezin", -44, -1493, 2.1);
   for (let i = 0; i < 8; i++)
     add("Duif", -308 + Math.sin(i * 3) * 2, -1206 + Math.cos(i * 5) * 1.6, i);
+  zone = 3;
+  walk(-195, -723, 22, 0, 10, 2);
+  walk(-193, -719.8, 20, 0, 9, 1);
+  for (const a of [-191, -175]) {
+    add("Lantaarn", a, -717);
+    add("Lantaarn", a, -732);
+  }
+  pool(-183, -731);
+  pool(-167, -726);
+  const districts = createDistricts(root, items, stops, dusk, changed);
+  const shadows = new Map();
   for (const [name, objects] of items) {
     const [first, n] = props[name],
       g = new T.BufferGeometry(),
@@ -297,7 +315,7 @@ export async function buildLife(scene, clock, dusk) {
     root.add(mesh);
     if (!["Rondvaart", "Sloep"].includes(name)) {
       const shadow = new T.InstancedMesh(g, silhouette, objects.length);
-      shadow.instanceMatrix = mesh.instanceMatrix;
+      shadows.set(name, shadow);
       shadow.frustumCulled = false;
       root.add(shadow);
     }
@@ -306,14 +324,19 @@ export async function buildLife(scene, clock, dusk) {
   scene.add(root);
   return {
     root,
-    update(t) {
+    focus: districts.focus,
+    update(t, x, z) {
       for (const move of moving) move(t);
+      districts.update(t, x, z);
       for (const [name, mesh] of models) {
+        const shadow = shadows.get(name);
         items.get(name).forEach((o, i) => {
           o.updateMatrix();
-          mesh.setMatrixAt(i, o.matrix);
+          mesh.setMatrixAt(i, o.userData.upgrade || o.matrix);
+          shadow?.setMatrixAt(i, o.matrix);
         });
         mesh.instanceMatrix.needsUpdate = true;
+        if (shadow) shadow.instanceMatrix.needsUpdate = true;
       }
     },
   };

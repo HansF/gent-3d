@@ -578,3 +578,19 @@ footer {
     transform: none;
   }
 }
+#sound[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+}
+#sound[aria-pressed="true"] .silent,
+#sound[aria-pressed="false"] .waves {
+  display: none;
+}
+@media (max-width: 365px) {
+  #streetNav button {
+    min-width: 34px;
+  }
+  #stopName {
+    width: 98px;
+  }
+}

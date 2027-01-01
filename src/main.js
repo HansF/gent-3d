@@ -1,3 +1,4 @@
+import { soundtrack, mute, tramBell } from "./ambience.js";
 import { nearby } from "./nearby.js";
 import { buildLife, stops } from "./life.js";
 import { surfaces } from "./surfaces.js";
@@ -67,6 +68,7 @@ function visit(i) {
   closeList();
   stop = (i + stops.length) % stops.length;
   const [title, a, b, rotation, width] = stops[stop];
+  soundtrack(stop);
   $("stopName").textContent = title;
   $("streetNav").hidden = false;
   document.body.classList.add("walking");
@@ -75,12 +77,17 @@ function visit(i) {
   show = false;
   tilted = true;
   angle = rotation;
-  fly(a, b, Math.min(W / width, H / 32) * (mobile() ? 1.7 : 1.14));
+  fly(
+    a,
+    b,
+    Math.min(W / width, H / 32) * (mobile() ? (stop === 3 ? 1.39 : 1.7) : 1.14),
+  );
 }
 function leave(back = true) {
   if (!saved) return;
   const prev = saved;
   saved = null;
+  mute();
   show = prev.show;
   $("streetNav").hidden = true;
   document.body.classList.remove("walking");
@@ -100,9 +107,13 @@ function updateLife() {
     stops.some(([, a, b]) => Math.hypot(x - a, z - b) < 155) &&
     ppm > 2 &&
     !flight;
+  if (near && !paving.value) loadPaving();
   if (near && !loading && !life) {
     loading = true;
-    buildLife(scene, clock, dusk)
+    buildLife(scene, clock, dusk, (failed) => {
+      dirty = true;
+      if (failed) notify("Sommige details ontbreken");
+    })
       .then((obj) => {
         life = obj;
         dirty = true;
@@ -118,7 +129,10 @@ function updateLife() {
   closeup.value = clamp((ppm - 2) / 4, 0, 1);
   if (life) {
     life.root.visible = near;
-    if (near) life.update(clock.value);
+    if (near) {
+      life.focus(x, z);
+      life.update(clock.value, x, z);
+    }
   }
 }
 function tick() {
@@ -132,7 +146,8 @@ function tick() {
   ) {
     clock.value += Math.min(0.1, (now - stamp) / 1000);
     if (!dirty && !flight && now - drawn > 1000 / (lite ? 20 : 30)) {
-      life.update(clock.value);
+      life.update(clock.value, x, z);
+      if (stop === 0) tramBell(clock.value);
       renderer.render(scene, camera);
       drawn = now;
     }
@@ -168,8 +183,16 @@ texture("preview.jpg");
 const shade = loader.load(lite ? "small.webp" : "shade.webp", () => {
   dirty = true;
 });
+const paving = { value: null };
+function loadPaving() {
+  const t = loader.load("gent/kasseien.webp", () => {
+    dirty = true;
+  });
+  t.wrapS = t.wrapT = T.RepeatWrapping;
+  paving.value = t;
+}
 const mat = new T.ShaderMaterial({
-  uniforms: { time: clock, dusk, closeup, shade: { value: shade } },
+  uniforms: { paving, time: clock, dusk, closeup, shade: { value: shade } },
   side: T.DoubleSide,
   vertexShader: `
 attribute float tint;attribute float wall;varying float facade;
@@ -631,7 +654,8 @@ function frame() {
   const span = Math.max(W, H) / ppm;
   detail = span <= 2450;
   pitch = tilted
-    ? clamp((2450 - span) / 900, 0, 1) * (0.68 + 0.29 * closeup.value)
+    ? clamp((2450 - span) / 900, 0, 1) *
+      (0.68 + (saved && stop === 3 ? 0.01 : 0.29) * closeup.value)
     : 0;
   const c = Math.cos(angle),
     s = Math.sin(angle),
@@ -823,7 +847,7 @@ function restore() {
   const state = pose.split(",").map(Number);
   if (state.length !== 6 || !state.every(Number.isFinite) || state[2] <= 0)
     return;
-  if (/^street=[012]$/.test(mode)) {
+  if (/^street=[0123]$/.test(mode)) {
     visit(Number(mode.slice(-1)));
     flight = null;
     dusk.value = lighting === "dusk=1" ? 1 : 0;

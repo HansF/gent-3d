@@ -98,6 +98,18 @@
     <button id="prevStop" aria-label="Vorige plek">‹</button
     ><button id="stopName" title="Opnieuw centreren"></button
     ><button id="nextStop" aria-label="Volgende plek">›</button>
+    <button
+      id="sound"
+      title="Geluid aan"
+      aria-pressed="false"
+      aria-label="Omgevingsgeluid"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" />
+        <path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+        <path class="silent" d="M16 9l6 6m0-6-6 6" />
+      </svg>
+    </button>
     <button id="pause" title="Beweging"></button>
     <button
       id="dusk"
@@ -145,9 +157,13 @@
     <button onclick="this.parentNode.close()" aria-label="Sluiten">×</button>
     <h2 id="about">Gent in 3D</h2>
     <p>
-      Kies Straatleven om Korenmarkt, Graslei en Vrijdagmarkt te verkennen. De
-      mensen, voertuigen, markt en geveldetails zijn illustratief. De tram volgt
-      een deel van het spoor uit OpenStreetMap. Er zijn geen live
+      De luidspreker schakelt de gemaakte omgevingsgeluiden in. Kouter toont een
+      fictieve feestopstelling. De scènes gebruiken modellen uit KUIP • Gent 3D.
+    </p>
+    <p>
+      Kies Straatleven om Korenmarkt, Graslei, Vrijdagmarkt en Kouter te
+      verkennen. De mensen, voertuigen, markt en geveldetails zijn illustratief.
+      De tram volgt een deel van het spoor uit OpenStreetMap. Er zijn geen live
       verkeersgegevens.
     </p>
     <p>
