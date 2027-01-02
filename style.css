@@ -594,3 +594,107 @@ footer {
     width: 98px;
   }
 }
+#discover {
+  width: auto;
+  padding: 0 13px;
+  background: #155967;
+  color: white;
+  font-size: 15px;
+}
+#discover:hover {
+  background: #103d49;
+}
+#guide {
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 22px;
+  width: min(770px, 95vw);
+  max-height: 90dvh;
+  padding: 16px 21px 24px;
+  box-shadow: var(--lift);
+}
+#guide::backdrop {
+  background: #0b243a88;
+}
+.guideHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.guideHead h2 {
+  margin: 0;
+  letter-spacing: -0.7px;
+  font-size: 25px;
+}
+.guideHead button {
+  width: 44px;
+  border-radius: 50%;
+  font-size: 25px;
+}
+#scenes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#scenes button {
+  display: grid;
+  gap: 3px;
+  justify-content: stretch;
+  text-align: left;
+  background: #edf2f2;
+  border-radius: 14px;
+  overflow: hidden;
+  padding-bottom: 13px;
+}
+#scenes button:hover,
+#scenes button[aria-current="true"] {
+  background: #155967;
+  color: white;
+}
+#scenes img {
+  width: 100%;
+  aspect-ratio: 1.75;
+  object-fit: cover;
+  margin-bottom: 6px;
+}
+#scenes strong,
+#scenes small {
+  padding: 0 11px;
+}
+#scenes strong {
+  font-size: 16px;
+  letter-spacing: -0.4px;
+}
+#scenes small {
+  color: inherit;
+  font-weight: 500;
+  font-size: 13px;
+}
+#stopName {
+  line-height: 1.05;
+}
+@media (max-width: 700px) {
+  #discover {
+    width: 46px;
+    padding: 0;
+  }
+  #discover span {
+    display: none;
+  }
+  #guide {
+    padding: 10px 12px 15px;
+  }
+  #scenes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  #scenes strong {
+    font-size: 14px;
+  }
+  #scenes strong,
+  #scenes small {
+    padding: 0 7px;
+  }
+}

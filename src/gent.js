@@ -207,7 +207,7 @@ export function createDistricts(root, items, stops, dusk, changed) {
         add("Bloemperk", x, -1503, 0, null, 0.09, 0.75);
         add("Vlaggenlijn", x, -1498);
       }
-    } else {
+    } else if (index === 3) {
       add("Podium", -183, -733);
       for (const [x, color] of [
         [-186, 0xff8844],
@@ -243,6 +243,118 @@ export function createDistricts(root, items, stops, dusk, changed) {
         );
         contact(x, z, 0.5, 0.31);
       }
+    } else if (index === 4) {
+      // The forecourt runs parallel to the station façade.
+      const plaza = (u, v) => [
+        -1106 + 0.94 * u - 0.34 * v,
+        792 + 0.34 * u + 0.94 * v,
+      ];
+      function commute(name, clip, u, v, speed) {
+        const bus = name === "Elektrobus",
+          cycle = clip === "Cycle";
+        const actor = add(
+          name,
+          0,
+          0,
+          (bus ? 0 : pi / 2) - 0.347 + (speed < 0 ? pi : 0),
+          clip,
+        );
+        const shade = contact(
+          0,
+          0,
+          bus ? 7.4 : cycle ? 1.38 : 0.52,
+          bus ? 1.55 : 0.36,
+        );
+        shade.rotation.order = "YXZ";
+        shade.rotation.y = -0.347;
+        runs.push((t) => {
+          const [x, z] = plaza(
+            T.MathUtils.euclideanModulo(u + speed * t + 48, 96) - 48,
+            v,
+          );
+          actor.position.set(x, 0.075, z);
+          shade.position.set(x, 0.127, z);
+        });
+      }
+      commute("Elektrobus", null, -2, -5, 4.2);
+      commute("Bakfietser", "Cycle", 9, 0.65, -3.6);
+      commute("Student-fiets", "Cycle", -15, 2.2, 4.4);
+      const crowd = [
+        "Reiziger",
+        "Pendelaar",
+        "Student-rugzak",
+        "Forens",
+        "Toerist",
+        "Koper",
+      ];
+      for (let i = 0; i < 18; i++) {
+        commute(
+          crowd[i % 6],
+          "Walk",
+          i * 5.31 - 46,
+          3.8 + (i % 4) * 1.22,
+          (i % 2 ? 1 : -1) * (1.12 + 0.09 * (i % 5)),
+        );
+      }
+      for (const u of [-21, -7, 4, 17]) {
+        for (let i = 0; i < 3; i++) {
+          const [x, z] = plaza(u + 1.15 * i, 9.3 + (i % 2));
+          add(crowd[(i + Math.abs(u)) % 6], x, z, 1.1 + i * 2, "Talk");
+          contact(x, z, 0.48, 0.33);
+        }
+      }
+    } else if (index === 5) {
+      const foam = new T.MeshBasicMaterial({
+        color: 0xe1ffff,
+        transparent: true,
+        opacity: 0.65,
+        depthWrite: false,
+      });
+      function lane(name, clip, start, z, speed, rider) {
+        const water = z > -680,
+          yaw = -0.33 + (speed < 0 ? pi : 0);
+        const actor = add(
+          name,
+          0,
+          0,
+          yaw + (water ? 0 : pi / 2),
+          clip,
+          water ? -0.21 : 0.12,
+        );
+        if (rider) {
+          const person = add(
+            rider,
+            0,
+            0,
+            name === "Roeiboot" ? -pi / 2 : pi / 2,
+            name === "SUP" ? "Idle" : "Sit",
+            name === "SUP" ? 0.21 : name === "Kajak" ? 0.27 : 0.45,
+          );
+          actor.add(person);
+          for (const sign of [-1, 1]) {
+            const streak = new T.Mesh(circle, foam);
+            streak.rotation.order = "YXZ";
+            streak.rotation.set(-pi / 2, sign * 0.28, 0);
+            streak.position.set(-2, 0.085, sign * 0.9);
+            streak.scale.set(2.2, 0.09, 1);
+            actor.add(streak);
+          }
+        }
+        runs.push((t) => {
+          const dx =
+            T.MathUtils.euclideanModulo(start + t * speed + 48, 96) - 48;
+          actor.position.x = -2430 + dx;
+          actor.position.z = z + dx * 0.344;
+        });
+      }
+      lane("Roeiboot", "Float", -6, -661, 2.6, "Forens");
+      lane("Kajak", "Float", 6, -653, -2, "Student-rugzak");
+      lane("SUP", "Float", 13, -669, -1.05, "Toerist");
+      lane("Kajak", "Float", -17, -645, 1.8, "Sjaal");
+      lane("Zwaan", "Swim", -12, -651, 0.42);
+      lane("Zwaan", "Swim", -10, -650.5, 0.42);
+      lane("Jogger", "Run", 4, -686, 2.7);
+      lane("Student-fiets", "Cycle", -8, -694, -4.6);
     }
     root.add(group);
     return { group, runs, replaced };

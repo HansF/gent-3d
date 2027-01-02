@@ -41,7 +41,10 @@ export function soundtrack(i) {
   silence();
   current = i;
   bed.preload = "none";
-  bed.src = "gent/" + ["Cafe", "Kanaal", "Markt", "Park"][i] + ".mp3";
+  bed.src =
+    "gent/" +
+    ["Cafe", "Kanaal", "Markt", "Park", "Station", "Rondvaart"][i] +
+    ".mp3";
   play();
 }
 export function tramBell(t) {

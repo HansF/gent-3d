@@ -6,6 +6,8 @@ export const stops = [
   ["Graslei", -403, -1216, -0.52, 48],
   ["Vrijdagmarkt", -47, -1493, 0.56, 58],
   ["Kouter", -183, -729, -0.12, 53],
+  ["Gent-Sint-Pieters", -1101, 794, 2.79, 79],
+  ["Watersportbaan", -2430, -666, -0.33, 61],
 ];
 const pi = Math.PI;
 const vertex = `

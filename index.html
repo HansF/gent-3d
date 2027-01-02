@@ -54,6 +54,19 @@
     </div>
   </header>
   <aside class="panel">
+    <button
+      id="discover"
+      aria-label="Ontdek Gent"
+      title="Ontdek Gent"
+      aria-haspopup="dialog"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="2" />
+        <rect x="14" y="3" width="7" height="7" rx="2" />
+        <rect x="3" y="14" width="7" height="7" rx="2" />
+        <rect x="14" y="14" width="7" height="7" rx="2" /></svg
+      ><span>Ontdek</span>
+    </button>
     <button id="share" aria-label="Deel deze weergave" title="Link kopiëren">
       <svg aria-hidden="true" viewBox="0 0 24 24">
         <path
@@ -153,6 +166,15 @@
     <a href="https://osm.org/copyright">© OpenStreetMap</a>
   </div>
   <div id="toast" hidden role="status"></div>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="guideHead">
+      <h2 id="guideTitle">Ontdek Gent</h2>
+      <button aria-label="Sluiten" onclick="this.closest('dialog').close()">
+        ×
+      </button>
+    </div>
+    <div id="scenes"></div>
+  </dialog>
   <dialog id="info" aria-labelledby="about">
     <button onclick="this.parentNode.close()" aria-label="Sluiten">×</button>
     <h2 id="about">Gent in 3D</h2>
@@ -161,10 +183,10 @@
       fictieve feestopstelling. De scènes gebruiken modellen uit KUIP • Gent 3D.
     </p>
     <p>
-      Kies Straatleven om Korenmarkt, Graslei, Vrijdagmarkt en Kouter te
-      verkennen. De mensen, voertuigen, markt en geveldetails zijn illustratief.
-      De tram volgt een deel van het spoor uit OpenStreetMap. Er zijn geen live
-      verkeersgegevens.
+      Kies Ontdek voor zes scènes van de Graslei tot Gent-Sint-Pieters en de
+      Watersportbaan. De mensen, voertuigen, markt en geveldetails zijn
+      illustratief. De tram volgt een deel van het spoor uit OpenStreetMap. Er
+      zijn geen live verkeersgegevens.
     </p>
     <p>
       Zoek een straat of plek, of klik op de kleine overzichtskaart. Gebruik de

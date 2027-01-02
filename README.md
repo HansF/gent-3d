@@ -36,15 +36,15 @@ KUIP gebruikt dezelfde Lambert 72-projectie met een andere oorsprong. De omzetti
 
 ## Straatleven
 
-[De tram op de Korenmarkt](https://hansf.github.io/gent-3d/#korenmarkt) · [De Leie aan de Graslei](https://hansf.github.io/gent-3d/#graslei) · [Markt op de Vrijdagmarkt](https://hansf.github.io/gent-3d/#vrijdagmarkt) · [Feest op de Kouter](https://hansf.github.io/gent-3d/#kouter)
+[De tram op de Korenmarkt](https://hansf.github.io/gent-3d/#korenmarkt) · [De Leie aan de Graslei](https://hansf.github.io/gent-3d/#graslei) · [Markt op de Vrijdagmarkt](https://hansf.github.io/gent-3d/#vrijdagmarkt) · [Feest op de Kouter](https://hansf.github.io/gent-3d/#kouter) · [De ochtendspits aan Gent-Sint-Pieters](https://hansf.github.io/gent-3d/#gent-sint-pieters) · [Op de Watersportbaan](https://hansf.github.io/gent-3d/#watersportbaan)
 
-De knop Straatleven opent vier illustratieve scènes. Kies met de pijltjes een andere locatie. Klik op de plaatsnaam om opnieuw te centreren, de maan om het avondlicht in te schakelen en Terug om de vorige kaartweergave te herstellen. Beweging start gepauzeerd als het apparaat minder beweging vraagt.
+Kies met Ontdek een van de zes illustratieve scènes. Op je telefoon herken je de knop aan de vier vakjes. Straatleven begint op de Korenmarkt. Kies met de pijltjes een andere locatie. Klik op de plaatsnaam om opnieuw te centreren, de maan om het avondlicht in te schakelen en Terug om de vorige kaartweergave te herstellen. Beweging start gepauzeerd als het apparaat minder beweging vraagt.
 
-De scènes gebruiken Gent / Straatleven als basis. KUIP • Gent 3D levert de geanimeerde mensen, de Hermelijntram, gevels, kasseien, de Graslei, het standbeeld van Jacob van Artevelde, waterdieren, bomen, verlichting en de feestopstelling op de Kouter. De posities van mensen en objecten zijn gekozen voor de voorstelling. De tram pendelt over een kort stuk spoor op basis van © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright), lokale uitsnede van december 2026. De bewegingen volgen geen dienstregeling. Gevels, bestrating, licht en water zijn grafische interpretaties.
+De scènes gebruiken Gent / Straatleven als basis. KUIP • Gent 3D levert de geanimeerde mensen, de Hermelijntram, gevels, kasseien, de Graslei, het standbeeld van Jacob van Artevelde, waterdieren, bomen, verlichting, pendelaars, de elektrische bus, watersporters en de feestopstelling op de Kouter. De posities van mensen en objecten zijn gekozen voor de voorstelling. De tram pendelt over een kort stuk spoor op basis van © [OpenStreetMap-bijdragers](https://www.openstreetmap.org/copyright), lokale uitsnede van december 2026. De bewegingen volgen geen dienstregeling. Gevels, bestrating, licht en water zijn grafische interpretaties.
 
 De viewer laadt de basismodellen op aanvraag uit street.bin (gzip). De startpositie en het aantal hoekpunten per object staan in src/props.json. Elk hoekpunt bevat drie little-endian int16-coördinaten in millimeters, drie sRGB-kleurbytes en een byte voor de beweging. src/life.js regelt de plaatsing en animatie. De extra modellen staan los van de 460 stadstegels.
 
-De luidspreker schakelt de geluidsfragmenten uit Geluiden in. De vier omgevingslussen en de trambel zijn geluidseffecten uit het aangeleverde pakket. Ze zijn geen opnamen ter plaatse. Bij het verlaten van Straatleven wordt het geluid uitgeschakeld.
+De luidspreker schakelt de geluidsfragmenten uit Geluiden in. De zes omgevingslussen en de trambel zijn geluidseffecten uit het aangeleverde pakket. Ze zijn geen opnamen ter plaatse. Bij het verlaten van Straatleven wordt het geluid uitgeschakeld.
 
 De nieuwe assets staan in `gent/`. Per locatie laadt de viewer een gzip-bundel met GLB-bestanden. De personages staan in één gedeelde bundel. Elke invoer bevat een nulbeëindigde naam, een little-endian uint32 met de lengte en de ongewijzigde GLB. `src/gent.js` koppelt de modellen aan de kaart. [Hergebruiksnota van de maker](gent/REUSE.txt).
 

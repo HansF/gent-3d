@@ -5,6 +5,8 @@ src = zipfile.ZipFile("../Gent-3D.zip")
 out = Path("gent")
 out.mkdir(exist_ok=True)
 packs = {
+    "gent-sint-pieters": {"Mensen":"Pendelaar Reiziger Bakfietser Student-fiets","Mobiliteit":"Elektrobus"},
+    "watersportbaan": {"Waterleven":"Roeiboot SUP Kajak Zwaan","Mensen":"Jogger Student-fiets"},
     "people": {
         "Mensen": "Wandelaar Koper Student-rugzak Hondenbaas Rolstoel Fotograaf Buurtbewoner Forens Toerist Sjaal"
     },
@@ -59,7 +61,7 @@ for section, groups in packs.items():
     src.read("Straten-en-Materialen/Kasseien-albedo.webp")
 )
 (out / "REUSE.txt").write_bytes(src.read("Mensen/REUSE.txt"))
-for name in "Cafe Markt Kanaal Park Trambel".split():
+for name in "Cafe Markt Kanaal Park Trambel Station Rondvaart".split():
     data = src.read("Geluiden/" + name + ".wav")
     subprocess.run(
         [

@@ -7,8 +7,9 @@ vec3 finish(vec3 paint,float shadow){
  vec3 n=normalize(cross(dFdx(world),dFdy(world)));
  vec3 c=paint;
  float glow=0.;
- if(closeup>.0 && world.x>-480. && world.x<80. && world.z>-1620. && world.z<-690.){
-  if(abs(n.y)>.95 && world.y<.10 && world.y>-.01){
+ bool course=world.x< -2340. && world.x> -2520. && world.z> -755. && world.z< -570.;
+ if(closeup>.0 && ((course && world.y<-.1) || (world.x>-480. && world.x<80. && world.z>-1620. && world.z<-690.))){
+  if(abs(n.y)>.95 && world.y<.10 && world.y>-.2){
    if(c.b>c.r*1.35){
     float r=sin(world.z*4.5+time*2.+sin(world.x*3.1))+sin(world.z*7.-time*1.7+world.x);
     c=mix(vec3(.13,.41,.47),vec3(.29,.64,.65),.5+.24*r);

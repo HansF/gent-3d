@@ -16,10 +16,10 @@ const places = [
   ["De Krook", 174, -594, 330],
   ["Boekentoren", -95, -105, 420],
   ["Citadelpark", -427, 630, 850],
-  ["Gent-Sint-Pieters", -1310, 740, 950],
+  ["Gent-Sint-Pieters", -1101, 794, 950],
   ["Gent-Zuid", 419, -380, 760],
   ["Rabot", -1050, -2100],
-  ["Watersportbaan", -2460, -655],
+  ["Watersportbaan", -2430, -666],
   ["Brugse Poort", -1860, -1590],
   ["Coupure", -991, -860],
   ["Ledeberg", 1200, 410],
@@ -80,7 +80,7 @@ function visit(i) {
   fly(
     a,
     b,
-    Math.min(W / width, H / 32) * (mobile() ? (stop === 3 ? 1.39 : 1.7) : 1.14),
+    Math.min(W / width, H / 32) * (mobile() ? (stop >= 3 ? 1.39 : 1.7) : 1.14),
   );
 }
 function leave(back = true) {
@@ -142,6 +142,7 @@ function tick() {
     life?.root.visible &&
     playing &&
     !document.hidden &&
+    !$("guide").open &&
     !$("info").open
   ) {
     clock.value += Math.min(0.1, (now - stamp) / 1000);
@@ -788,6 +789,38 @@ $("names").onclick = () => {
   show = !show;
   dirty = true;
 };
+const captions = [
+  "Met de tram",
+  "Langs de Leie",
+  "Op de markt",
+  "Feest op het plein",
+  "De ochtendspits",
+  "Op het water",
+];
+$("discover").onclick = () => {
+  const gallery = $("scenes");
+  if (!gallery.childElementCount)
+    stops.forEach(([title], i) => {
+      const card = document.createElement("button"),
+        photo = new Image(),
+        label = document.createElement("strong"),
+        caption = document.createElement("small");
+      photo.alt = "";
+      photo.src = "previews/" + title.toLowerCase() + ".webp";
+      label.textContent = title;
+      caption.textContent = captions[i];
+      card.append(photo, label, caption);
+      card.onclick = () => {
+        $("guide").close();
+        visit(i);
+      };
+      gallery.append(card);
+    });
+  Array.from(gallery.children).forEach((el, i) =>
+    el.setAttribute("aria-current", String(!!saved && stop === i)),
+  );
+  $("guide").showModal();
+};
 $("credit").onclick = () => $("info").showModal();
 let timer;
 function notify(t) {
@@ -847,8 +880,8 @@ function restore() {
   const state = pose.split(",").map(Number);
   if (state.length !== 6 || !state.every(Number.isFinite) || state[2] <= 0)
     return;
-  if (/^street=[0123]$/.test(mode)) {
-    visit(Number(mode.slice(-1)));
+  if (/^street=[0-9]+$/.test(mode) && Number(mode.slice(7)) < stops.length) {
+    visit(Number(mode.slice(7)));
     flight = null;
     dusk.value = lighting === "dusk=1" ? 1 : 0;
     $("dusk").setAttribute("aria-pressed", !!dusk.value);
@@ -898,6 +931,7 @@ document.addEventListener(
 window.onkeydown = (e) => {
   if (
     e.target === input ||
+    $("guide").open ||
     $("info").open ||
     e.ctrlKey ||
     e.altKey ||
